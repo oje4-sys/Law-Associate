@@ -1,0 +1,963 @@
+{
+  "track": "leveraged-finance",
+  "note": "All parties, documents, and facts below are entirely fictional and synthetic, drafted solely for training. Nothing here reflects any real client, transaction, template, or firm work product. This tool trains legal judgment, not investment advice.",
+  "simulations": [
+    {
+      "id": "lf-01-termsheet-issue-list",
+      "track": "leveraged-finance",
+      "order": 1,
+      "title": "Reviewing a Term Sheet: Preparing an Issue List for the Deal Team",
+      "difficulty": "foundational",
+      "estimatedMinutes": 35,
+      "taskType": "Issue list",
+      "scenario": "Our client, Lark Harbor Credit Partners, is a private credit fund considering leading a $325 million senior secured unitranche term loan to finance the sponsor's acquisition of Delta Print Holdings, a specialty packaging company. The sponsor's counsel circulated a first-draft term sheet late yesterday. The deal team is meeting the client tomorrow morning to give initial reactions, and the senior associate needs a clean issue list to walk the client through what to push back on. You have been asked to do the first-pass review of the term sheet excerpts.",
+      "client": {
+        "name": "Lark Harbor Credit Partners",
+        "type": "Private credit fund (direct lender)",
+        "side": "lender",
+        "objective": "Lead a well-protected senior secured loan: preserve real covenant protection and collateral, limit the borrower's ability to lever up or move value away, and keep pricing and call protection intact — while staying competitive enough to win the deal."
+      },
+      "role": "You are a first-year associate on the finance team representing the lender. This is your first pass over the sponsor's draft term sheet.",
+      "seniorInstruction": "From the senior associate: \"Please give the attached term sheet a first read from Lark Harbor's side and put together an issue list for the client call tomorrow. I want it organized, not a stream of comments. For each point, tell me (1) what the provision says, (2) whether it's borrower-friendly or lender-friendly and why, (3) how material it is — is this a real risk-allocation problem or a minor drafting point — and (4) flag anything you think we need to raise with the client or run by the covenant/EBITDA specialists. Keep it tight; the client is sophisticated and time-boxed.\"",
+      "documents": [
+        {
+          "id": "doc-lf01-termsheet",
+          "title": "Summary of Proposed Terms and Conditions — Senior Secured Unitranche Term Loan (Excerpts)",
+          "docType": "term-sheet",
+          "docTypeLabel": "Term Sheet",
+          "body": "Project Delta — Summary of Proposed Terms and Conditions (Sponsor Draft)\n\nBorrower: Delta Print Holdings, LLC. Lenders: Lark Harbor Credit Partners and other lenders party thereto. Facility: $325,000,000 senior secured unitranche Term Loan. Maturity: 6 years. Amortization: 1.00% per annum, payable quarterly, bullet at maturity.\n\n1. Pricing. SOFR + 5.75%, with a SOFR floor of 0.50%. Original issue discount of 2.00%. Two pricing step-downs of 25 bps each tied to First Lien Net Leverage.\n\n2. Call Protection. None. The Term Loan may be prepaid at any time at par without premium.\n\n3. Financial Covenants. None. The Facility will be covenant-lite. [Note from sponsor counsel: no maintenance covenant; the parties may discuss a springing covenant on a revolver if a revolver is added.]\n\n4. Consolidated EBITDA. \"Consolidated EBITDA\" to be defined to permit add-backs for, among other things, projected cost savings, synergies, and operating improvements expected to be realized within 36 months of any acquisition or initiative, in an amount not subject to any cap, calculated on a pro forma run-rate basis.\n\n5. Incremental Facilities. The Borrower may incur incremental term loans in an unlimited amount subject to a First Lien Net Leverage Ratio of 5.50:1.00, plus a free-and-clear amount equal to the greater of $130,000,000 and 100% of Consolidated EBITDA. MFN protection of 50 bps to apply to incremental term loans incurred within 6 months of closing; no MFN thereafter.\n\n6. Restricted Payments. The Borrower may make restricted payments from a builder basket equal to 50% of Consolidated Net Income plus a starter amount of $40,000,000, subject only to no payment or bankruptcy Event of Default (no leverage condition).\n\n7. Unrestricted Subsidiaries; Investments. The Borrower may designate subsidiaries as Unrestricted Subsidiaries and make investments in them under the general investments basket. Transfers of assets, including intellectual property, to Unrestricted Subsidiaries to be permitted to the extent constituting permitted investments.\n\n8. Guarantors; Collateral. Obligations guaranteed by Holdings and all wholly-owned material domestic restricted subsidiaries; secured by substantially all assets, subject to customary exclusions and an agreed guarantee and collateral principles schedule (to be agreed).\n\n9. Governing Law. New York. Documentation based on sponsor's precedent, consistent with the Documentation Principles (to be agreed)."
+        }
+      ],
+      "task": "Prepare an issue list for the senior associate to use on tomorrow's client call. Organize it so the most important, risk-allocation issues come first and minor drafting points come last. For each issue: describe the provision briefly, label it borrower-friendly or lender-friendly and explain the risk to our client, rate materiality (major or minor), and flag any item that should be escalated to the client or to the covenant/EBITDA specialists.",
+      "expectedWorkProduct": "A prioritized issue list (major issues first, minor points last). Each entry should be a short, self-contained bullet a partner could read aloud on a client call — provision, lender/borrower lean, risk, materiality, and any escalation flag. Not a redraft of the term sheet.",
+      "legalIssues": [
+        {
+          "taxonomyId": "covenants",
+          "issue": "No financial maintenance covenant (covenant-lite) and a generous, ungated restricted-payments builder basket.",
+          "whyItMatters": "Without a maintenance covenant, the lender loses its early-warning trigger and its seat at the table if the credit deteriorates; an ungated builder basket lets cash leave the credit group even as leverage rises."
+        },
+        {
+          "taxonomyId": "definitions",
+          "issue": "Uncapped, 36-month, run-rate EBITDA add-backs for projected synergies.",
+          "whyItMatters": "EBITDA is the denominator for every ratio in the deal. Uncapped projected add-backs inflate EBITDA and thereby expand incremental debt, restricted payments, and investment capacity while shrinking any leverage-based protection."
+        },
+        {
+          "taxonomyId": "credit-support",
+          "issue": "Permitted transfers of assets, including IP, to Unrestricted Subsidiaries.",
+          "whyItMatters": "This is the drop-down / trap-door leakage path: valuable collateral can be moved outside the guarantee and collateral package, beyond the lender's reach, and used to raise structurally senior debt."
+        },
+        {
+          "taxonomyId": "economic-terms",
+          "issue": "No call protection and a short 6-month MFN sunset on incrementals.",
+          "whyItMatters": "No call protection lets the borrower refinance the lender out at par immediately; a 6-month MFN sunset means the borrower can raise cheaper-to-it, higher-yielding incremental debt shortly after closing without repricing the client's loan."
+        },
+        {
+          "taxonomyId": "escalation-process",
+          "issue": "Several provisions (EBITDA definition, incremental sizing, unrestricted-sub leakage) are specialist-grade and client-strategy questions.",
+          "whyItMatters": "A junior associate should surface these to the senior team and specialists rather than resolve them alone; getting the escalation right is itself the legal skill being tested."
+        }
+      ],
+      "financeConcepts": [
+        {
+          "glossaryId": "covenant-lite",
+          "term": "Covenant-lite",
+          "relevance": "You need to understand that 'no financial covenant' removes the maintenance trigger to explain to the client why it is a real protection loss, not a formality."
+        },
+        {
+          "glossaryId": "consolidated-ebitda",
+          "term": "Consolidated EBITDA / add-backs",
+          "relevance": "Understanding that EBITDA drives every ratio lets you explain why an uncapped add-back is a leverage issue, not just an accounting nicety."
+        },
+        {
+          "glossaryId": "incremental-facility",
+          "term": "Incremental facility",
+          "relevance": "You need the free-and-clear-plus-ratio structure to judge whether the incremental capacity is oversized for our client's position."
+        },
+        {
+          "glossaryId": "mfn-sunset",
+          "term": "MFN sunset",
+          "relevance": "Understanding the sunset tells you how long the client's pricing is actually protected against cheaper new money."
+        },
+        {
+          "glossaryId": "builder-basket",
+          "term": "Builder basket",
+          "relevance": "You need to see that an ungated builder lets cash dividend out of the credit group to explain the leakage risk in legal terms."
+        }
+      ],
+      "redFlags": [
+        {
+          "id": "rf-cov-lite",
+          "label": "Covenant-lite with no maintenance covenant",
+          "explanation": "The client is a private credit direct lender that typically expects at least one maintenance financial covenant. A fully covenant-lite structure removes the lender's early-warning trigger and its leverage to come to the table if performance slips. This is a major risk-allocation point to raise with the client — is cov-lite acceptable on this credit, or do we push for a maintenance or springing covenant?",
+          "severity": "critical",
+          "materiality": "major"
+        },
+        {
+          "id": "rf-uncapped-ebitda",
+          "label": "Uncapped, 36-month run-rate EBITDA add-backs",
+          "explanation": "The add-back is uncapped and reaches 36 months out on projections. Because every ratio flexes with EBITDA, this compounds into inflated incremental, restricted-payment, and investment capacity. Market lender position is a cap (often around 20-25% of EBITDA) and a shorter (12-18 month) horizon. Flag for the EBITDA specialist and the client.",
+          "severity": "critical",
+          "materiality": "major"
+        },
+        {
+          "id": "rf-ip-dropdown",
+          "label": "IP / asset transfers to Unrestricted Subsidiaries permitted",
+          "explanation": "Permitting transfers of assets, including IP, to unrestricted subs opens the drop-down leakage path — crown-jewel collateral can be moved outside the collateral package and used to raise structurally senior debt. Our client should insist on a blocker prohibiting transfers of material IP/assets to unrestricted subs, and on tighter designation limits.",
+          "severity": "critical",
+          "materiality": "major"
+        },
+        {
+          "id": "rf-rp-ungated",
+          "label": "Restricted-payments builder with no leverage condition",
+          "explanation": "The builder basket funds dividends subject only to a no-Event-of-Default condition, with no pro forma leverage test. Cash can leave the credit group while leverage climbs. Lender position is to gate the builder on a leverage condition.",
+          "severity": "material",
+          "materiality": "major"
+        },
+        {
+          "id": "rf-no-call",
+          "label": "No call protection",
+          "explanation": "The loan can be prepaid at par at any time. For a direct lender that priced and underwrote this credit, at least 6-12 months of soft call (101) is typical so the borrower cannot refinance the client out immediately. Worth raising, though secondary to the covenant and leakage issues.",
+          "severity": "material",
+          "materiality": "major"
+        },
+        {
+          "id": "rf-incremental-size",
+          "label": "Large free-and-clear incremental plus 5.50x ratio",
+          "explanation": "A free-and-clear amount of the greater of $130mm and 100% of EBITDA, plus unlimited at 5.50x, is a lot of additional debt capacity ahead of or alongside our client. Consider tightening the ratio and the free-and-clear builder.",
+          "severity": "material",
+          "materiality": "major"
+        },
+        {
+          "id": "rf-mfn-sunset",
+          "label": "6-month MFN sunset",
+          "explanation": "MFN protection lapses after 6 months, so cheaper-to-the-borrower incremental debt can be raised shortly after closing without repricing our client's loan. Push for a longer sunset (12 months) or no sunset.",
+          "severity": "material",
+          "materiality": "major"
+        },
+        {
+          "id": "rf-precedent",
+          "label": "Documentation based on sponsor's precedent",
+          "explanation": "Basing documentation on the sponsor's precedent and an unspecified 'Documentation Principles' tilts the starting point borrower-friendly. Note it, but it is a process/negotiation point rather than a standalone substantive risk — a minor point relative to the covenant and leakage issues.",
+          "severity": "watch",
+          "materiality": "minor"
+        },
+        {
+          "id": "rf-collateral-tba",
+          "label": "Guarantee and collateral principles 'to be agreed'",
+          "explanation": "The guarantor coverage and collateral are subject to an agreed principles schedule that has not been provided. This is normal at term-sheet stage; flag that we need the schedule to assess guarantor coverage, but it is not itself a red flag yet.",
+          "severity": "watch",
+          "materiality": "minor"
+        }
+      ],
+      "questionsToRaise": [
+        {
+          "id": "q-client-covlite",
+          "question": "Is a fully covenant-lite structure acceptable to Lark Harbor on this credit, or should we push for a maintenance or springing financial covenant?",
+          "audience": "client",
+          "rationale": "Whether to accept cov-lite is a client risk-appetite and commercial decision, not one the associate should assume. It also drives several downstream terms."
+        },
+        {
+          "id": "q-specialist-ebitda",
+          "question": "What cap and realization window should we propose for the EBITDA synergy add-back, and how does it interact with the incremental and RP capacity?",
+          "audience": "specialist-counsel",
+          "rationale": "The EBITDA definition is specialist-grade and compounds across the agreement; the covenant/EBITDA specialists should set the target position."
+        },
+        {
+          "id": "q-senior-priority",
+          "question": "Of the major issues, which does the client most want to spend negotiating capital on, given we also want to win the deal?",
+          "audience": "senior-associate",
+          "rationale": "Prioritization against the competitive dynamic is a judgment call the senior associate and client should make; the associate should tee it up, not decide it."
+        },
+        {
+          "id": "q-senior-blocker",
+          "question": "Do we have preferred blocker language for IP/asset transfers to unrestricted subs from a recent deal we can start from?",
+          "audience": "senior-associate",
+          "rationale": "Reusing tested precedent for the drop-down blocker is efficient and reduces drafting risk."
+        }
+      ],
+      "modelAnswer": "ISSUE LIST — Project Delta Term Sheet (Lark Harbor / lender side)\nPrepared for client call. Organized major issues first.\n\nMAJOR ISSUES (risk allocation)\n\n1. No financial maintenance covenant (Section 3). The facility is fully covenant-lite. Borrower-friendly. For a direct lender this removes our early-warning trigger and our leverage if the credit deteriorates. RECOMMEND: raise with client whether cov-lite is acceptable on this credit or we push for a maintenance/springing covenant. ESCALATE TO CLIENT — risk-appetite call.\n\n2. Uncapped EBITDA add-backs (Section 4). Projected synergies added back on a run-rate basis, uncapped, over a 36-month horizon. Borrower-friendly and high-impact: EBITDA drives every ratio, so this inflates incremental, RP, and investment capacity at once. RECOMMEND a cap (~20-25% of EBITDA) and a shorter (12-18 month) window. ESCALATE to EBITDA specialist for the precise ask.\n\n3. Asset/IP transfers to Unrestricted Subsidiaries (Section 7). Permits moving assets, including IP, out of the collateral package into unrestricted subs. Borrower-friendly; this is the drop-down leakage path and can enable structurally senior debt against our collateral. RECOMMEND a blocker prohibiting transfers of material IP/assets to unrestricted subs, plus tighter designation limits. Major.\n\n4. Ungated restricted-payments builder (Section 6). 50% of CNI plus a $40mm starter, subject only to no payment/bankruptcy EoD — no leverage condition. Borrower-friendly; cash can dividend out while leverage rises. RECOMMEND gating the builder on a pro forma leverage condition. Major.\n\n5. Incremental capacity (Section 5). Free-and-clear of the greater of $130mm / 100% of EBITDA plus unlimited at 5.50x. Borrower-friendly; sizeable additional debt alongside/ahead of us. RECOMMEND tightening the ratio and the free-and-clear amount. Major.\n\n6. Pricing protection: no call protection (Section 2) and 6-month MFN sunset (Section 5). Borrower-friendly. No call lets the borrower refinance us out at par immediately; the short MFN sunset lets cheaper incremental price through soon after close. RECOMMEND at least 101 soft call for 6-12 months and a 12-month/no-sunset MFN. Major but secondary to 1-4.\n\nMINOR / PROCESS POINTS\n\n7. Documentation based on sponsor's precedent and undefined 'Documentation Principles' (Section 9). Tilts the starting point borrower-friendly. Note and negotiate; minor as a standalone item.\n\n8. Guarantee/collateral principles 'to be agreed' (Section 8). Normal at this stage, but we need the schedule to assess guarantor coverage. Not yet a red flag; flag as an open item to obtain.\n\nESCALATION SUMMARY: Items 1 (client risk appetite) and 2 (EBITDA specialist) need input before the call; item 3 blocker language to be pulled from precedent. I have not made any concessions or assumed the client's risk tolerance.",
+      "rubric": [
+        {
+          "id": "cr-spot-major",
+          "label": "Spots the major risk-allocation issues",
+          "description": "Identifies the covenant-lite structure, uncapped EBITDA add-backs, and the IP/asset drop-down leakage as the leading issues.",
+          "weight": 3,
+          "feedbackCategory": "issue-spotting",
+          "levels": {
+            "full": "Catches all three leading issues (cov-lite, EBITDA, drop-down) and treats them as the priorities.",
+            "partial": "Catches one or two of the leading issues.",
+            "none": "Misses the leading issues or buries them among minor points."
+          }
+        },
+        {
+          "id": "cr-lean",
+          "label": "Correctly labels lender vs. borrower friendliness",
+          "description": "For each issue, identifies which way the provision leans and explains the risk it allocates to the client.",
+          "weight": 2,
+          "feedbackCategory": "risk-allocation",
+          "levels": {
+            "full": "Each issue is correctly labeled and the risk to the lender is explained.",
+            "partial": "Labels are mostly right but risk explanation is thin.",
+            "none": "Mislabels the lean or does not explain risk allocation."
+          }
+        },
+        {
+          "id": "cr-materiality",
+          "label": "Distinguishes major issues from minor points",
+          "description": "Prioritizes the risk-allocation issues over drafting/process points like precedent choice and the collateral schedule TBD.",
+          "weight": 2,
+          "feedbackCategory": "materiality",
+          "levels": {
+            "full": "Clear major-first ordering; treats precedent and TBD schedule as minor.",
+            "partial": "Some prioritization but mixes major and minor.",
+            "none": "No prioritization; treats everything as equally important."
+          }
+        },
+        {
+          "id": "cr-escalation",
+          "label": "Escalates the right things",
+          "description": "Flags the client risk-appetite call on cov-lite and the specialist question on EBITDA rather than resolving them alone.",
+          "weight": 2,
+          "feedbackCategory": "escalation",
+          "levels": {
+            "full": "Explicitly escalates the cov-lite client decision and the EBITDA specialist question.",
+            "partial": "Escalates one but not the other, or escalates vaguely.",
+            "none": "Resolves everything alone or escalates nothing."
+          }
+        },
+        {
+          "id": "cr-workproduct",
+          "label": "Usable, well-organized issue list",
+          "description": "Produces a tight, prioritized list a partner could use on a call — not a stream of comments or a redraft.",
+          "weight": 2,
+          "feedbackCategory": "work-product",
+          "levels": {
+            "full": "Organized, self-contained bullets in priority order; call-ready.",
+            "partial": "Reasonable but disorganized or padded.",
+            "none": "Stream of comments, a redraft, or hard to use."
+          }
+        },
+        {
+          "id": "cr-tone",
+          "label": "Professional tone and restraint",
+          "description": "Advises without over-claiming, and does not assume the client's risk tolerance or make concessions.",
+          "weight": 1,
+          "feedbackCategory": "professional-tone",
+          "levels": {
+            "full": "Measured, precise, and appropriately deferential on client-level calls.",
+            "partial": "Mostly appropriate with some overreach.",
+            "none": "Assumes the client's decisions or is imprecise/overconfident."
+          }
+        }
+      ],
+      "recommendedReadingIds": [
+        "rd-commitment-papers",
+        "rd-credit-agreement",
+        "rd-ebitda-addbacks",
+        "rd-covenant-trends"
+      ]
+    },
+    {
+      "id": "lf-02-commitment-conditionality",
+      "track": "leveraged-finance",
+      "order": 2,
+      "title": "Conditionality in a Commitment Letter: Protecting Deal Certainty",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "taskType": "Issue list / short memo",
+      "scenario": "Our client, Summit Aggregators, is a private-equity sponsor acquiring Blue Harbor Logistics in a take-private. The merger agreement obligates the buyer to close on a fixed date and assumes the buyer will have committed financing. The arrangers circulated a draft commitment letter whose funding conditions look broader than the deal-certainty the merger agreement contemplates. The senior associate is worried the buyer could be obligated to close while the lenders retain outs.",
+      "client": {
+        "name": "Summit Aggregators",
+        "type": "Private-equity sponsor (buyer/borrower)",
+        "side": "sponsor",
+        "objective": "Achieve deal certainty: ensure the debt will actually fund at closing so the buyer is not left obligated to close the acquisition without financing. Align the lenders' conditions with the buyer's obligation to close."
+      },
+      "role": "You are a second-year associate representing the buyer/borrower on the financing.",
+      "seniorInstruction": "From the senior associate: \"Compare the funding conditions in the draft commitment letter against a true certain-funds package. I want an issue list identifying every condition that could let the lenders walk when Summit is contractually obligated to close, with a one-line explanation of the risk and a proposed fix (delete, narrow, or conform to the merger agreement). Flag anything that needs the deal partner's or the M&A team's input.\"",
+      "documents": [
+        {
+          "id": "doc-lf02-cl",
+          "title": "Commitment Letter, Exhibit C — Conditions to Initial Funding (Excerpt)",
+          "docType": "commitment-letter",
+          "docTypeLabel": "Commitment Letter",
+          "body": "The initial funding of the Facilities is subject to the following conditions:\n\n1. Execution and delivery of the Loan Documents consistent with the Term Sheet and the Documentation Principles.\n\n2. The Acquisition shall be consummated substantially concurrently with the initial funding in accordance with the Merger Agreement, without giving effect to any amendment or waiver thereof that is materially adverse to the Lenders and made without the Arrangers' consent (not to be unreasonably withheld).\n\n3. The Specified Representations shall be true and correct in all material respects, and the Specified Merger Agreement Representations shall be true and correct to the extent required by the Certain Funds Provision.\n\n4. Delivery of the audited and unaudited financial statements described in the Term Sheet, in form and substance satisfactory to the Arrangers.\n\n5. Since the date of the Merger Agreement, there shall not have occurred any event that has had a Material Adverse Effect (as defined in this Commitment Letter).\n\n6. Payment of fees and expenses required to be paid on the Closing Date.\n\n7. The Arrangers shall have completed a satisfactory business and legal due diligence review of the Target."
+        }
+      ],
+      "task": "Prepare an issue list identifying which conditions are inconsistent with a certain-funds package. For each problematic condition, explain the risk to the buyer in one line and propose a specific fix — delete, narrow, or conform to the Merger Agreement. Flag items needing the M&A team's or partner's input.",
+      "expectedWorkProduct": "A short issue list keyed to the numbered conditions, each with: the problem, the risk to deal certainty, and a concrete fix. Escalation flags where the fix depends on the merger-agreement terms.",
+      "legalIssues": [
+        {
+          "taxonomyId": "conditionality",
+          "issue": "A standalone financing Material Adverse Effect condition (Condition 5) separate from the Merger Agreement MAE.",
+          "whyItMatters": "It gives lenders an independent exit even where the buyer remains obligated to close under the merger agreement, defeating certain funds."
+        },
+        {
+          "taxonomyId": "conditionality",
+          "issue": "A live 'satisfactory due diligence' condition at funding (Condition 7) and a 'satisfactory to the Arrangers' qualifier on financials (Condition 4).",
+          "whyItMatters": "Discretionary satisfaction standards are lender outs; certain funds requires objective, buyer-controllable conditions and diligence completed pre-signing."
+        },
+        {
+          "taxonomyId": "risk-allocation",
+          "issue": "Alignment of the buyer's obligation to close with the lenders' obligation to fund.",
+          "whyItMatters": "Any gap between the two contracts leaves the buyer exposed to closing without financing and to damages."
+        },
+        {
+          "taxonomyId": "escalation-process",
+          "issue": "Several fixes depend on the Merger Agreement's MAE and representation definitions.",
+          "whyItMatters": "The associate should coordinate with the M&A team rather than conform the commitment to terms they have not verified."
+        }
+      ],
+      "financeConcepts": [
+        {
+          "glossaryId": "certain-funds",
+          "term": "Certain funds",
+          "relevance": "The standard against which you measure every funding condition; understanding it tells you which conditions are legitimate."
+        },
+        {
+          "glossaryId": "specified-representations",
+          "term": "Specified representations",
+          "relevance": "Knowing which reps may condition funding lets you confirm Condition 3 is scoped correctly."
+        },
+        {
+          "glossaryId": "sungevity-mac",
+          "term": "Material Adverse Effect (MAE/MAC)",
+          "relevance": "You need to see why a standalone financing MAC breaks certain funds to propose the right fix."
+        }
+      ],
+      "redFlags": [
+        {
+          "id": "rf-standalone-mac",
+          "label": "Standalone financing MAC (Condition 5)",
+          "explanation": "The only MAC that should gate funding is the Merger Agreement MAE. A separately defined financing MAC lets lenders exit while the buyer is still obligated to close. Fix: conform to 'a Company Material Adverse Effect (as defined in the Merger Agreement)' and delete the standalone definition.",
+          "severity": "critical",
+          "materiality": "major"
+        },
+        {
+          "id": "rf-diligence",
+          "label": "Live diligence out (Condition 7)",
+          "explanation": "A 'satisfactory diligence' condition at funding is a discretionary lender out incompatible with certain funds. Diligence must be a pre-signing matter. Fix: delete; convert any genuinely open items into specific, objective pre-signing conditions.",
+          "severity": "critical",
+          "materiality": "major"
+        },
+        {
+          "id": "rf-satisfactory-financials",
+          "label": "'Satisfactory to the Arrangers' financials (Condition 4)",
+          "explanation": "Delivery of financials is fine; conditioning on the Arrangers' satisfaction is a disguised out. Fix: make delivery the sole trigger and add that delivery, not form/substance, is the condition.",
+          "severity": "material",
+          "materiality": "major"
+        },
+        {
+          "id": "rf-amendment-consent",
+          "label": "Amendment-consent scope (Condition 2)",
+          "explanation": "The 'materially adverse to the Lenders' consent right is market, but confirm it does not sweep in ordinary purchase-price or timing adjustments the sponsor may need. Fix: carve out adjustments contemplated by the Merger Agreement's price mechanics.",
+          "severity": "watch",
+          "materiality": "minor"
+        },
+        {
+          "id": "rf-specified-reps-ok",
+          "label": "Condition 3 is correctly scoped (confirm)",
+          "explanation": "Limiting funding reps to Specified Representations and Specified Merger Agreement Representations is correct in principle. Not a red flag — but confirm the Specified Representations list has not quietly expanded beyond the standard short list.",
+          "severity": "watch",
+          "materiality": "minor"
+        }
+      ],
+      "questionsToRaise": [
+        {
+          "id": "q-ma-mae",
+          "question": "Can the M&A team confirm the Merger Agreement MAE definition so we can conform Condition 5 to it exactly?",
+          "audience": "senior-associate",
+          "rationale": "Conforming to the merger agreement requires the verified definition; the finance associate should not guess it."
+        },
+        {
+          "id": "q-diligence-open",
+          "question": "Do the arrangers actually have open diligence items, and if so can they be converted to objective pre-signing conditions?",
+          "audience": "specialist-counsel",
+          "rationale": "Understanding what is genuinely open lets us delete the discretionary out without leaving the lenders exposed."
+        }
+      ],
+      "modelAnswer": "ISSUE LIST — Blue Harbor commitment conditions vs. certain funds (buyer side)\n\n1. Condition 5 — standalone financing MAC. Risk: lenders can walk while Summit is obligated to close. Fix: DELETE the standalone definition and conform to 'a Company Material Adverse Effect (as defined in the Merger Agreement).' Coordinate exact wording with M&A team. MAJOR.\n\n2. Condition 7 — satisfactory due diligence. Risk: discretionary lender out at funding; incompatible with certain funds. Fix: DELETE; move any real open items to specific, objective pre-signing conditions. MAJOR.\n\n3. Condition 4 — financials 'satisfactory to the Arrangers.' Risk: satisfaction qualifier is a disguised out. Fix: make delivery the sole trigger; add that delivery, not form or substance, is the condition. MAJOR.\n\n4. Condition 3 — representations. Confirm scope only. Limiting to Specified Representations and Specified Merger Agreement Representations is correct; verify the Specified Representations list is the standard short list and has not expanded. Confirmatory.\n\n5. Condition 2 — amendment consent. Risk: 'materially adverse to Lenders' consent could reach ordinary price/timing adjustments. Fix: carve out adjustments contemplated by the Merger Agreement's price mechanics. Minor.\n\nESCALATION: Items 1 and (partly) 3 depend on the Merger Agreement definitions — need M&A team confirmation before we send conformed language. Items 5 and 4 I can mark up directly. Conditions 5 and 7 are the deal-critical fixes; each independently defeats certain funds.",
+      "rubric": [
+        {
+          "id": "cr-mac",
+          "label": "Catches the standalone MAC",
+          "description": "Identifies Condition 5 as a separate financing MAC that defeats certain funds and conforms it to the Merger Agreement MAE.",
+          "weight": 3,
+          "feedbackCategory": "issue-spotting",
+          "levels": {
+            "full": "Flags Condition 5, explains the buyer-obligation gap, and conforms it.",
+            "partial": "Flags it without the certain-funds rationale or the fix.",
+            "none": "Misses the standalone MAC."
+          }
+        },
+        {
+          "id": "cr-diligence",
+          "label": "Catches the diligence and satisfaction outs",
+          "description": "Identifies Conditions 7 and 4 as discretionary lender outs and insists on objective conditions.",
+          "weight": 2,
+          "feedbackCategory": "doc-comprehension",
+          "levels": {
+            "full": "Flags both discretionary outs and proposes objective fixes.",
+            "partial": "Flags one of the two.",
+            "none": "Misses the discretionary outs."
+          }
+        },
+        {
+          "id": "cr-risk",
+          "label": "Explains the deal-certainty risk",
+          "description": "Frames each issue in terms of the buyer being obligated to close without financing.",
+          "weight": 2,
+          "feedbackCategory": "risk-allocation",
+          "levels": {
+            "full": "Ties each condition to the certain-funds/deal-certainty risk.",
+            "partial": "General risk statements without the close-without-financing framing.",
+            "none": "No risk framing."
+          }
+        },
+        {
+          "id": "cr-escalate-ma",
+          "label": "Coordinates with the M&A team",
+          "description": "Recognizes the conforming fixes depend on the merger-agreement definitions and escalates accordingly.",
+          "weight": 2,
+          "feedbackCategory": "escalation",
+          "levels": {
+            "full": "Explicitly flags the M&A dependency before conforming language.",
+            "partial": "Mentions coordination loosely.",
+            "none": "Conforms to unverified terms or ignores the dependency."
+          }
+        },
+        {
+          "id": "cr-fixes",
+          "label": "Proposes concrete, usable fixes",
+          "description": "Offers delete/narrow/conform fixes rather than generic objections.",
+          "weight": 1,
+          "feedbackCategory": "work-product",
+          "levels": {
+            "full": "Every issue has an actionable fix.",
+            "partial": "Some issues have fixes.",
+            "none": "No concrete remedies."
+          }
+        }
+      ],
+      "recommendedReadingIds": ["rd-commitment-papers", "rd-credit-agreement"]
+    },
+    {
+      "id": "lf-03-ebitda-comment",
+      "track": "leveraged-finance",
+      "order": 3,
+      "title": "Reviewing an EBITDA Definition: The Term That Runs the Agreement",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "taskType": "Comment note",
+      "scenario": "Our client, Meridian Direct Lending, is the lead lender on a $500 million term loan for Granite Peak Industrials. The borrower's counsel sent the near-final Consolidated EBITDA definition. Because this defined term drives incremental capacity, restricted payments, the incurrence test, and the excess-cash-flow sweep, the senior associate wants a focused comment note before the next turn of the document.",
+      "client": {
+        "name": "Meridian Direct Lending",
+        "type": "Private credit fund (lead lender)",
+        "side": "lender",
+        "objective": "Preserve the integrity of leverage-based protections by keeping EBITDA add-backs capped and time-limited, so the borrower cannot manufacture capacity from projections."
+      },
+      "role": "You are a second-year associate on the lender side reviewing the defined term.",
+      "seniorInstruction": "From the senior associate: \"Give me a short comment note on the Consolidated EBITDA definition. Identify the two or three add-backs that most expand the borrower's capacity, explain in legal-consequence terms why each is a problem for us, and propose a specific fix (cap, time limit, or anti-double-count language). Tell me where to hold the line if we can't win everything. This is a comment note, not a redraft.\"",
+      "documents": [
+        {
+          "id": "doc-lf03-ebitda",
+          "title": "Credit Agreement — Definition of 'Consolidated EBITDA' (Excerpt)",
+          "docType": "credit-agreement",
+          "docTypeLabel": "Credit Agreement",
+          "body": "\"Consolidated EBITDA\" means, for any period, Consolidated Net Income for such period, plus, without duplication and to the extent deducted in computing Consolidated Net Income:\n\n(a) Consolidated Interest Expense, income taxes, and depreciation and amortization;\n\n(b) any non-recurring, unusual, or extraordinary expenses, charges, or losses;\n\n(c) the amount of cost savings, operating expense reductions, and synergies projected by the Borrower in good faith to be realized as a result of any acquisition, disposition, restructuring, or other initiative, calculated on a pro forma basis as though realized on the first day of such period, net of the amount of actual benefits realized; provided that (i) such amounts are reasonably identifiable and factually supportable, (ii) such actions are expected to be taken within 24 months, and (iii) [no cap — bracketed for discussion];\n\n(d) any expenses or charges in connection with any equity offering, Permitted Acquisition, or Investment (whether or not consummated);\n\n(e) non-cash charges, including any non-cash charge that represents an accrual of a future cash payment [Lenders propose: deduct such future cash payment when made]; and\n\n(f) business optimization expenses, including restructuring, integration, and facility consolidation costs."
+        }
+      ],
+      "task": "Write a short comment note to the senior associate. Identify the two or three add-backs that most expand borrower capacity, explain the legal/commercial consequence of each, and propose a specific fix. State where to hold the line if we cannot win every point.",
+      "expectedWorkProduct": "A focused comment note (not a redraft): prioritized add-back issues, the consequence of each, a concrete proposed fix, and a clear 'hold the line here' recommendation.",
+      "legalIssues": [
+        {
+          "taxonomyId": "definitions",
+          "issue": "Uncapped, forward-looking synergy add-back (clause (c)).",
+          "whyItMatters": "An uncapped projected add-back lets the borrower inflate EBITDA and, because ratios flex with EBITDA, expand debt, dividend, and investment capacity across the whole agreement."
+        },
+        {
+          "taxonomyId": "definitions",
+          "issue": "Open-ended 'non-recurring' add-back (clause (b)) and a non-cash double-count risk (clause (e)).",
+          "whyItMatters": "Vague categories are manipulable, and a non-cash add-back without a deduct-when-paid mechanic permanently overstates EBITDA."
+        },
+        {
+          "taxonomyId": "covenants",
+          "issue": "The EBITDA definition compounds across incremental, RP, investment, and ECF provisions.",
+          "whyItMatters": "One definitional change moves several operative provisions at once, so protecting the definition protects the whole covenant package."
+        }
+      ],
+      "financeConcepts": [
+        {
+          "glossaryId": "consolidated-ebitda",
+          "term": "Consolidated EBITDA",
+          "relevance": "You need to see it as the denominator for every ratio to explain why the add-backs are a covenant issue, not accounting."
+        },
+        {
+          "glossaryId": "synergies-cap",
+          "term": "Synergy add-back",
+          "relevance": "Understanding run-rate synergies lets you propose the market cap and window."
+        },
+        {
+          "glossaryId": "ratio-based-capacity",
+          "term": "Ratio-based capacity",
+          "relevance": "Knowing which baskets flex with EBITDA lets you explain the compounding effect."
+        }
+      ],
+      "redFlags": [
+        {
+          "id": "rf-uncapped-synergies",
+          "label": "Uncapped, forward-looking synergies (clause (c))",
+          "explanation": "Top priority. Uncapped run-rate synergies over 24 months let the borrower manufacture EBITDA from projections, compounding into incremental, RP, and investment capacity and shrinking the ECF sweep. Fix: cap at ~20-25% of EBITDA and shorten the window to 18 months; keep the 'reasonably identifiable and factually supportable' and net-of-actual language.",
+          "severity": "critical",
+          "materiality": "major"
+        },
+        {
+          "id": "rf-double-count",
+          "label": "Non-cash double-count (clause (e))",
+          "explanation": "If a non-cash charge is added back now but the future cash payment is never deducted, EBITDA is permanently overstated. Fix: accept the bracketed lender proposal to deduct the future cash payment when made.",
+          "severity": "material",
+          "materiality": "major"
+        },
+        {
+          "id": "rf-nonrecurring",
+          "label": "Open-ended 'non-recurring' (clause (b))",
+          "explanation": "Nearly anything can be labeled non-recurring. Fix: cap (often shared with (c) and (f)) and require items to be identified in an officer's certificate.",
+          "severity": "material",
+          "materiality": "major"
+        },
+        {
+          "id": "rf-aborted-deal",
+          "label": "Add-backs for unconsummated deals (clause (d))",
+          "explanation": "Adding back costs of transactions 'whether or not consummated' rewards deal churn. Common; a materiality threshold is worth asking for but is not a hill to die on. Minor relative to (c).",
+          "severity": "watch",
+          "materiality": "minor"
+        }
+      ],
+      "questionsToRaise": [
+        {
+          "id": "q-hold-line",
+          "question": "If we can hold only one point, do we agree it is the synergy cap in clause (c)?",
+          "audience": "senior-associate",
+          "rationale": "Prioritization against the competitive dynamic is a senior call; the associate should recommend and confirm."
+        },
+        {
+          "id": "q-cap-mechanics",
+          "question": "Should the cap be a standalone (c) cap or a general add-back cap shared across (b), (c), and (f)?",
+          "audience": "specialist-counsel",
+          "rationale": "The cap structure is a specialist drafting choice with different downstream effects."
+        }
+      ],
+      "modelAnswer": "COMMENT NOTE — Granite Peak Consolidated EBITDA (Meridian / lender)\n\nThree add-backs drive most of the borrower's capacity; concentrate our push here.\n\n1. Clause (c) — uncapped projected synergies. PRIORITY. As drafted, the borrower can add forward-looking, unrealized cost savings with no cap over a 24-month window. Consequence: because every ratio flexes with EBITDA, this compounds into incremental, RP, and investment capacity and shrinks the ECF sweep — the borrower can manufacture leverage headroom from projections. Fix: cap at 20-25% of Consolidated EBITDA (measured before the add-back), shorten the window to 18 months, and keep the 'reasonably identifiable and factually supportable' and net-of-actual qualifiers. HOLD THE LINE HERE.\n\n2. Clause (e) — non-cash double-count. Consequence: a charge added back now with no deduction when the cash is later paid permanently overstates EBITDA. Fix: accept the bracketed lender proposal — deduct the future cash payment when made. Low-cost, high-value; should be non-controversial.\n\n3. Clause (b) — open-ended 'non-recurring.' Consequence: manipulable; almost anything can be characterized as non-recurring. Fix: a cap (can be a general add-back cap shared with (c) and (f)) and an officer's-certificate identification requirement.\n\nSecondary: Clause (d) add-backs for unconsummated deals invite churn; ask for a materiality threshold but do not spend capital on it.\n\nRECOMMENDATION: if we win only one, win the clause (c) cap and window — it has the largest, compounding effect. I would trade flexibility on (d) to secure the (c) cap plus the (e) double-count fix.",
+      "rubric": [
+        {
+          "id": "cr-priority-c",
+          "label": "Prioritizes the synergy cap",
+          "description": "Identifies uncapped forward-looking synergies as the leading issue and proposes a cap plus time limit.",
+          "weight": 3,
+          "feedbackCategory": "issue-spotting",
+          "levels": {
+            "full": "Flags clause (c), proposes a cap and shorter window, and marks it the priority.",
+            "partial": "Flags synergies without a concrete cap or priority.",
+            "none": "Does not prioritize the synergy add-back."
+          }
+        },
+        {
+          "id": "cr-doublecount",
+          "label": "Catches the non-cash double-count",
+          "description": "Recognizes the clause (e) risk and accepts the deduct-when-paid fix.",
+          "weight": 2,
+          "feedbackCategory": "doc-comprehension",
+          "levels": {
+            "full": "Explains the permanent overstatement and endorses the fix.",
+            "partial": "Notes clause (e) without the mechanic.",
+            "none": "Misses the double-count."
+          }
+        },
+        {
+          "id": "cr-consequence",
+          "label": "Explains consequences in operative terms",
+          "description": "Connects the EBITDA changes to incremental, RP, investment, and ECF effects.",
+          "weight": 2,
+          "feedbackCategory": "business-consequences",
+          "levels": {
+            "full": "Articulates the compounding across the covenant package.",
+            "partial": "Mentions compounding generally.",
+            "none": "Treats add-backs as isolated."
+          }
+        },
+        {
+          "id": "cr-holdline",
+          "label": "Gives a clear hold-the-line recommendation",
+          "description": "Recommends where to concentrate negotiating capital rather than objecting to everything.",
+          "weight": 2,
+          "feedbackCategory": "practical-judgment",
+          "levels": {
+            "full": "States the single highest-priority point and what to trade.",
+            "partial": "Ranks loosely.",
+            "none": "No prioritization."
+          }
+        },
+        {
+          "id": "cr-note-form",
+          "label": "Delivers a usable comment note",
+          "description": "Concise, prioritized, and actionable — not a redraft.",
+          "weight": 1,
+          "feedbackCategory": "work-product",
+          "levels": {
+            "full": "Tight note with clear fixes.",
+            "partial": "Serviceable but padded or unfocused.",
+            "none": "Redraft or disorganized."
+          }
+        }
+      ],
+      "recommendedReadingIds": ["rd-ebitda-addbacks", "rd-credit-agreement"]
+    },
+    {
+      "id": "lf-04-guarantee-collateral",
+      "track": "leveraged-finance",
+      "order": 4,
+      "title": "Reviewing the Guarantee and Collateral Package for Coverage Gaps",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "taskType": "Issue list / escalation memo",
+      "scenario": "Our client, Harborline Capital, is the administrative agent and a lender on a $400 million term loan to Vireo Manufacturing. The borrower delivered the guarantee and security agreement together with a guarantor-coverage certificate. The senior associate wants to know whether the credit-support package actually captures the value the credit committee assumed, before the agent signs off.",
+      "client": {
+        "name": "Harborline Capital",
+        "type": "Private credit fund (administrative agent and lender)",
+        "side": "agent",
+        "objective": "Confirm the guarantee and collateral package gives the lenders recourse to the operating value of the group — no material subsidiaries or key assets left outside the credit-support net — before the agent certifies the conditions are met."
+      },
+      "role": "You are a second-year associate assisting the agent's counsel on the closing review.",
+      "seniorInstruction": "From the senior associate: \"Review the guarantee and security excerpts and the coverage certificate against what the credit committee approved. I want an issue list of any coverage gaps — subsidiaries or assets that should be guaranteeing or securing the debt but aren't — with the legal significance of each and whether it's a closing-blocker or a post-closing/cleanup item. Flag anything you think we need to escalate to the partner before the agent certifies.\"",
+      "documents": [
+        {
+          "id": "doc-lf04-guarantee",
+          "title": "Guarantee and Security Agreement + Guarantor Coverage Certificate (Excerpts)",
+          "docType": "guarantee",
+          "docTypeLabel": "Guarantee / Security Agreement",
+          "body": "GUARANTEE (Excerpt). Each Guarantor jointly and severally guarantees the prompt payment of the Obligations. \"Guarantors\" means Holdings and each wholly-owned Material Domestic Restricted Subsidiary. \"Material Subsidiary\" means any Subsidiary whose assets or EBITDA exceed 5.0% of consolidated assets or EBITDA; Subsidiaries below the threshold are Immaterial Subsidiaries and are not required to be Guarantors, provided that Immaterial Subsidiaries shall not in the aggregate account for more than 10.0% of consolidated EBITDA.\n\nSECURITY (Excerpt). The Obligations are secured by a first-priority lien on substantially all assets of the Borrower and Guarantors, subject to the Excluded Assets. \"Excluded Assets\" includes: (a) more than 65% of the voting equity of first-tier Foreign Subsidiaries; (b) any asset where a security interest is prohibited by applicable law or requires governmental consent not obtained; (c) motor vehicles and other assets subject to certificate-of-title statutes; and (d) any Intellectual Property the Borrower designates as immaterial.\n\nCOVERAGE CERTIFICATE (Excerpt). The Guarantors represent approximately 82% of consolidated EBITDA and 78% of consolidated assets. Non-guarantor subsidiaries consist of (i) Foreign Subsidiaries (11% of EBITDA), (ii) Immaterial Domestic Subsidiaries (4% of EBITDA), and (iii) Vireo IP Co., a wholly-owned domestic subsidiary holding the group's core brand trademarks, which has been designated an Unrestricted Subsidiary (3% of EBITDA but holding brand IP central to the business)."
+        }
+      ],
+      "task": "Prepare an issue list of coverage gaps in the guarantee and collateral package. For each, explain the legal significance, and state whether it is a closing-blocker or a post-closing/cleanup item. Flag items to escalate to the partner before the agent certifies conditions.",
+      "expectedWorkProduct": "An issue list of coverage gaps, each with legal significance and a closing-blocker vs. cleanup call, plus a short escalation note for the partner.",
+      "legalIssues": [
+        {
+          "taxonomyId": "credit-support",
+          "issue": "Core brand IP sits in Vireo IP Co., an Unrestricted Subsidiary outside the guarantee and collateral package.",
+          "whyItMatters": "The lenders assumed recourse to the operating value of the group; if the crown-jewel IP is outside the credit-support net, the collateral does not match the credit committee's assumption and enforcement value is impaired."
+        },
+        {
+          "taxonomyId": "credit-support",
+          "issue": "Immaterial-subsidiary and materiality thresholds, and the immaterial-IP exclusion.",
+          "whyItMatters": "Thresholds and self-designation carve-outs determine how much value can sit outside the package; a borrower-designated 'immaterial IP' exclusion can be abused."
+        },
+        {
+          "taxonomyId": "escalation-process",
+          "issue": "Whether the IP gap is a closing-blocker requires partner and credit-committee input.",
+          "whyItMatters": "The agent should not certify conditions if a material assumption is unmet; the associate should escalate rather than sign off."
+        }
+      ],
+      "financeConcepts": [
+        {
+          "glossaryId": "unrestricted-subsidiary",
+          "term": "Unrestricted subsidiary",
+          "relevance": "You need to see that designating the IP company unrestricted removes it from the covenant group and the collateral to grasp the gap."
+        },
+        {
+          "glossaryId": "trap-door",
+          "term": "Drop-down / trap-door",
+          "relevance": "Recognizing the pattern lets you explain the enforcement and structural-priming risk in legal terms."
+        }
+      ],
+      "redFlags": [
+        {
+          "id": "rf-ip-unrestricted",
+          "label": "Core brand IP in an Unrestricted Subsidiary",
+          "explanation": "The group's core trademarks sit in Vireo IP Co., designated unrestricted and therefore outside the guarantee and collateral. This is the headline gap: the lenders have no lien on and no guarantee from the entity holding the most valuable asset, and it can be leveraged separately. Likely a closing-blocker or at least requires credit-committee sign-off. Escalate to the partner.",
+          "severity": "critical",
+          "materiality": "major"
+        },
+        {
+          "id": "rf-immaterial-ip",
+          "label": "Borrower-designated 'immaterial' IP exclusion",
+          "explanation": "Excluded Assets include IP the Borrower unilaterally designates immaterial. Combined with the IP Co. structure, this lets the borrower keep valuable IP out of collateral. Push to delete or cap the self-designation and require material IP to be secured.",
+          "severity": "material",
+          "materiality": "major"
+        },
+        {
+          "id": "rf-immaterial-basket",
+          "label": "Immaterial-subsidiary 10% aggregate basket",
+          "explanation": "Non-guarantor immaterial subs can aggregate up to 10% of EBITDA. At 4% today there is headroom, but confirm the aggregate cap is tested and that growth triggers a joinder obligation. Material but standard if properly tested.",
+          "severity": "material",
+          "materiality": "minor"
+        },
+        {
+          "id": "rf-foreign-65",
+          "label": "65% foreign equity pledge limit",
+          "explanation": "Limiting the pledge to 65% of first-tier foreign subsidiary voting equity is customary (historically tax-driven). Note it for completeness; generally a standard, minor point rather than a gap to fight.",
+          "severity": "watch",
+          "materiality": "minor"
+        }
+      ],
+      "questionsToRaise": [
+        {
+          "id": "q-partner-ip",
+          "question": "Did the credit committee assume recourse to the brand IP? If so, the IP Co. structure is a coverage gap the agent should not certify around.",
+          "audience": "partner",
+          "rationale": "Whether a material assumption is unmet is a partner/credit-committee call with certification consequences."
+        },
+        {
+          "id": "q-specialist-ip-perfection",
+          "question": "Can IP specialist counsel confirm how we would perfect and value a security interest in the trademarks if they are brought into the package?",
+          "audience": "specialist-counsel",
+          "rationale": "IP perfection (e.g., filings) is specialist territory and affects whether the fix is workable by closing."
+        }
+      ],
+      "modelAnswer": "ISSUE LIST — Vireo guarantee & collateral coverage (Harborline / agent)\n\n1. Core brand IP outside the package — Vireo IP Co. (Unrestricted Sub). HEADLINE GAP. The group's core trademarks sit in a wholly-owned subsidiary designated Unrestricted, so it is neither a Guarantor nor collateral. The lenders have no recourse to the most valuable asset, and it can be leveraged separately (structural priming risk). This likely does not match what the credit committee approved. RECOMMEND: treat as a closing-blocker pending partner/credit-committee sign-off; ideally require IP Co. to guarantee and pledge the IP, or re-designate it restricted. ESCALATE TO PARTNER before the agent certifies. MAJOR.\n\n2. Borrower-designated 'immaterial IP' exclusion (Excluded Assets (d)). Lets the borrower unilaterally keep IP out of collateral; compounds Issue 1. RECOMMEND deleting or capping the self-designation and requiring material IP to be secured. MAJOR.\n\n3. Immaterial-subsidiary aggregate basket (10% of EBITDA). At 4% today, headroom exists, but confirm the aggregate cap is actually tested and that crossing it triggers a guaranty joinder. Standard if properly tested. Cleanup/confirm.\n\n4. 65% foreign equity pledge limit. Customary; note for completeness. Minor.\n\nESCALATION NOTE (partner): The coverage certificate shows 82% EBITDA / 78% asset guarantor coverage, but that figure excludes the core brand IP held in IP Co. Before we certify conditions, we should confirm whether the credit committee assumed recourse to that IP; if so, Issues 1 and 2 need to be resolved (guarantee + pledge or re-designation) or expressly approved. I have not certified or waived anything pending your view. I have also asked IP specialist counsel about perfection mechanics if we bring the trademarks in.",
+      "rubric": [
+        {
+          "id": "cr-ip-gap",
+          "label": "Identifies the IP coverage gap",
+          "description": "Recognizes that core IP in an Unrestricted Subsidiary sits outside the guarantee and collateral and why that matters.",
+          "weight": 3,
+          "feedbackCategory": "issue-spotting",
+          "levels": {
+            "full": "Flags the IP Co. gap as the headline and explains the enforcement/priming risk.",
+            "partial": "Notes IP Co. without explaining the significance.",
+            "none": "Misses the IP coverage gap."
+          }
+        },
+        {
+          "id": "cr-doc-read",
+          "label": "Reads the coverage mechanics accurately",
+          "description": "Correctly reconciles the guarantor definition, excluded assets, and the coverage certificate.",
+          "weight": 2,
+          "feedbackCategory": "doc-comprehension",
+          "levels": {
+            "full": "Accurately connects the definitions, exclusions, and the certificate figures.",
+            "partial": "Some misreading of the thresholds or exclusions.",
+            "none": "Misreads the coverage package."
+          }
+        },
+        {
+          "id": "cr-blocker",
+          "label": "Calls closing-blocker vs. cleanup correctly",
+          "description": "Treats the IP gap as a certification-level issue and the foreign-pledge limit as minor.",
+          "weight": 2,
+          "feedbackCategory": "materiality",
+          "levels": {
+            "full": "Clear blocker vs. cleanup calls that track materiality.",
+            "partial": "Some miscalibration of severity.",
+            "none": "Treats everything alike or inverts severity."
+          }
+        },
+        {
+          "id": "cr-escalate-cert",
+          "label": "Escalates before certifying",
+          "description": "Recognizes the agent should not certify around an unmet material assumption and escalates to the partner.",
+          "weight": 2,
+          "feedbackCategory": "escalation",
+          "levels": {
+            "full": "Explicitly escalates and withholds certification pending sign-off.",
+            "partial": "Escalates weakly or still leans toward signing.",
+            "none": "Certifies around the gap or fails to escalate."
+          }
+        },
+        {
+          "id": "cr-memo",
+          "label": "Clear escalation memo",
+          "description": "Produces an issue list and partner note a reviewer could act on immediately.",
+          "weight": 1,
+          "feedbackCategory": "work-product",
+          "levels": {
+            "full": "Organized list plus a crisp escalation note.",
+            "partial": "Serviceable but unfocused.",
+            "none": "Disorganized or unusable."
+          }
+        }
+      ],
+      "recommendedReadingIds": ["rd-credit-agreement", "rd-intercreditor"]
+    },
+    {
+      "id": "lf-05-amendment-waiver",
+      "track": "leveraged-finance",
+      "order": 5,
+      "title": "An Amendment and Waiver Request: Voting Thresholds and What to Escalate",
+      "difficulty": "advanced",
+      "estimatedMinutes": 40,
+      "taskType": "Analysis / escalation memo",
+      "scenario": "Our client, Rowan Credit, holds a position in a $600 million term loan to Kestrel Foods and is not the agent. The borrower has requested an amendment and limited waiver: it missed the deadline to deliver audited financials, and it wants to amend the incremental and lien provisions to enable a new financing. The agent circulated the request with a consent deadline. The senior associate wants Rowan's counsel's read on what the borrower is actually asking for, what vote it requires, and what to escalate to the client.",
+      "client": {
+        "name": "Rowan Credit",
+        "type": "Private credit fund (non-agent lender)",
+        "side": "lender",
+        "objective": "Understand exactly what rights the amendment gives up, whether it requires our consent or can pass without us, and protect Rowan's position and priority before deciding how to vote."
+      },
+      "role": "You are a third-year associate advising a non-agent lender on a consent request.",
+      "seniorInstruction": "From the senior associate: \"Read the amendment and waiver request and tell me: (1) what the borrower is really asking for, separating the routine waiver from the substantive amendment; (2) what voting threshold each piece requires — Required Lenders or each affected lender / all lenders — and whether Rowan's consent is needed; and (3) what we should escalate to the client before the consent deadline. Draft a question for the agent's counsel if anything is ambiguous. Keep the analysis practical.\"",
+      "documents": [
+        {
+          "id": "doc-lf05-amendment",
+          "title": "Amendment No. 3 and Limited Waiver Request (Excerpts)",
+          "docType": "amendment-waiver",
+          "docTypeLabel": "Amendment / Waiver",
+          "body": "REQUEST (Excerpt). The Borrower requests that the Lenders (1) waive the Event of Default arising from the Borrower's failure to deliver audited financial statements within the time required by Section 6.01(a), and extend the delivery deadline by 45 days; and (2) consent to Amendment No. 3, which would: (a) increase the free-and-clear incremental amount from $120,000,000 to $220,000,000; (b) amend the definition of 'Permitted Liens' to add a new category permitting liens securing up to $150,000,000 of new debt that would rank pari passu with the Term Loan; and (c) amend Section 9.02 to provide that the 'Required Lenders' threshold means Lenders holding more than 50% of the Loans (reduced from 50.1%, no substantive change) and that pro rata sharing provisions may be amended with Required Lender consent.\n\nRELEVANT PROVISIONS (Excerpt). Section 9.02 (Amendments). No amendment shall, without the consent of each Lender directly and adversely affected thereby: (i) reduce or forgive principal, interest, or fees; (ii) extend any scheduled payment or maturity date; (iii) release all or substantially all of the Collateral or the value of the Guarantees; or (iv) subordinate the Liens or the payment of the Obligations to any other indebtedness. All other amendments require only Required Lender consent. Waivers of Events of Default require Required Lender consent."
+        }
+      ],
+      "task": "Prepare a practical analysis for the client. Separate the routine waiver from the substantive amendment; identify the voting threshold for each element and whether Rowan's consent is required; and set out what to escalate to the client before the consent deadline. Draft a question for the agent's counsel on any ambiguity.",
+      "expectedWorkProduct": "A short, structured analysis: (1) what is being asked, (2) threshold and consent analysis element by element, (3) escalation points for the client, and (4) a drafted question to the agent's counsel.",
+      "legalIssues": [
+        {
+          "taxonomyId": "amendments-waivers",
+          "issue": "Which amendment elements fall within 'sacred rights' requiring each affected lender's consent versus Required Lender consent.",
+          "whyItMatters": "The voting threshold determines whether Rowan can be bound without its consent; misreading it means misadvising the client on its leverage."
+        },
+        {
+          "taxonomyId": "ranking-subordination",
+          "issue": "New pari passu lien capacity and amendment of pro rata sharing.",
+          "whyItMatters": "Adding pari debt and loosening pro rata sharing can dilute Rowan's recovery and priority even if technically not a formal subordination triggering sacred-rights protection."
+        },
+        {
+          "taxonomyId": "events-of-default",
+          "issue": "The financials-delivery Event of Default and its waiver.",
+          "whyItMatters": "Distinguishing a routine reporting waiver from the substantive requests is basic to advising on how to vote."
+        },
+        {
+          "taxonomyId": "escalation-process",
+          "issue": "The dilution and priority effects are client-decision points before the deadline.",
+          "whyItMatters": "The associate should surface the trade-offs and let the client decide how to vote, not decide for them."
+        }
+      ],
+      "financeConcepts": [
+        {
+          "glossaryId": "incremental-facility",
+          "term": "Incremental facility",
+          "relevance": "You need to see that raising the free-and-clear amount and adding pari lien capacity increases debt ranking with Rowan."
+        },
+        {
+          "glossaryId": "mfn",
+          "term": "Pari passu ranking",
+          "relevance": "Understanding pari ranking lets you explain the dilution risk of the new lien category."
+        }
+      ],
+      "redFlags": [
+        {
+          "id": "rf-prorata-sharing",
+          "label": "Amendment to pro rata sharing with only Required Lender consent",
+          "explanation": "Pro rata sharing protects each lender's ratable recovery. Allowing it to be amended with only Required Lender consent can enable non-pro-rata transactions (e.g., uptiers) that disadvantage minority lenders like Rowan. This is the subtlest and most dangerous ask — even though it is framed as routine, it can be the mechanism for later priming. Escalate prominently.",
+          "severity": "critical",
+          "materiality": "major"
+        },
+        {
+          "id": "rf-pari-liens",
+          "label": "New $150mm pari passu lien category",
+          "explanation": "Adding a Permitted Liens category for up to $150mm of new pari debt dilutes Rowan's collateral coverage and recovery. Whether it triggers sacred-rights protection depends on whether it 'subordinates' the liens; pari (not senior) debt typically does not, so it likely passes on a Required Lender vote — meaning Rowan can be bound without consent. Flag the dilution to the client.",
+          "severity": "critical",
+          "materiality": "major"
+        },
+        {
+          "id": "rf-incremental-increase",
+          "label": "Free-and-clear incremental increase ($120mm to $220mm)",
+          "explanation": "A substantive increase in debt capacity, but an ordinary Required Lender amendment. Material to the credit; not a sacred right. Explain the added leverage to the client.",
+          "severity": "material",
+          "materiality": "major"
+        },
+        {
+          "id": "rf-waiver-routine",
+          "label": "Financials-delivery waiver is routine (but confirm)",
+          "explanation": "The reporting Event of Default waiver and 45-day extension is a routine Required Lender item. Separate it from the substantive amendment so the client is not led to think the whole package is housekeeping. Confirm no cross-default has already been triggered by the delay.",
+          "severity": "material",
+          "materiality": "minor"
+        },
+        {
+          "id": "rf-required-lender-tweak",
+          "label": "'Required Lenders' 50.1% to >50% change",
+          "explanation": "Framed as 'no substantive change,' but any change to the Required Lenders threshold deserves a look. Here the effect is negligible, but do not accept 'no substantive change' labels at face value — verify. Minor on these facts.",
+          "severity": "watch",
+          "materiality": "minor"
+        }
+      ],
+      "questionsToRaise": [
+        {
+          "id": "q-client-vote",
+          "question": "Given the new pari debt and the pro rata sharing change dilute our position and can be passed on a Required Lender vote without us, how does Rowan want to vote and does it want to organize with other minority lenders?",
+          "audience": "client",
+          "rationale": "How to vote and whether to coordinate is the client's commercial and strategic decision; the associate frames the trade-offs."
+        },
+        {
+          "id": "q-agent-prorata",
+          "question": "Can the agent's counsel confirm the intended scope of the pro rata sharing amendment and whether it is limited to specified transactions or open-ended?",
+          "audience": "specialist-counsel",
+          "rationale": "The pro rata sharing change is the highest-risk ambiguity and its scope changes the analysis materially."
+        }
+      ],
+      "modelAnswer": "ANALYSIS — Kestrel Amendment No. 3 & Limited Waiver (Rowan / non-agent lender)\n\n1. WHAT IS BEING ASKED. Two different things bundled together:\n   • A routine waiver: waive the Event of Default from late audited financials and extend the deadline 45 days.\n   • A substantive amendment (Amendment No. 3) that (a) raises free-and-clear incremental from $120mm to $220mm, (b) adds a new Permitted Liens category for up to $150mm of new pari passu debt, and (c) amends Section 9.02 to restate the Required Lenders threshold (50.1% to >50%, immaterial) and to allow pro rata sharing to be amended with Required Lender consent.\n\n2. THRESHOLDS / DOES ROWAN'S CONSENT MATTER.\n   • Financials waiver: Required Lender consent (Section 9.02). Rowan can be bound without its vote. Routine.\n   • Incremental increase (a): Required Lender consent; not a sacred right. Rowan can be bound without consent. Material to the credit.\n   • New pari lien category (b): pari (not senior) new debt generally does not 'subordinate' our liens, so it likely does NOT trigger the each-affected-lender sacred right — Required Lender consent only. Rowan can be bound without consent, but it dilutes our recovery.\n   • Required Lenders / pro rata sharing (c): the threshold tweak is immaterial. The pro rata sharing change is the dangerous piece — allowing it to be amended on a Required Lender vote can enable later non-pro-rata / uptier transactions that disadvantage minority lenders. Required Lender consent as drafted; Rowan can be bound without consent. This is the item to worry about.\n   NOTE: none of the requests appears to hit the (i)-(iv) sacred rights (no principal/interest reduction, no maturity extension, no release of substantially all collateral/guarantees, no formal lien/payment subordination). So the whole package likely passes on a Required Lender vote — Rowan cannot block it alone.\n\n3. ESCALATE TO CLIENT (before the deadline): (x) the pro rata sharing amendment and its uptier/priming potential — highest priority; (y) the collateral/recovery dilution from the new pari debt and larger incremental; and (z) the strategic question of whether to organize with other minority lenders given we cannot block alone. These are the client's calls; I am not recommending a vote without instruction.\n\n4. QUESTION FOR AGENT'S COUNSEL: 'Please confirm the intended scope of the proposed pro rata sharing amendment in Section 9.02 — is it limited to specified transactions, or would it permit non-pro-rata treatment of the Lenders generally?' Also confirm no cross-default was triggered by the delayed financials before the waiver.",
+      "rubric": [
+        {
+          "id": "cr-separate",
+          "label": "Separates routine waiver from substantive amendment",
+          "description": "Distinguishes the reporting-default waiver from the incremental, lien, and voting changes.",
+          "weight": 2,
+          "feedbackCategory": "doc-comprehension",
+          "levels": {
+            "full": "Clearly separates the housekeeping waiver from the substantive asks.",
+            "partial": "Partial separation; some blurring.",
+            "none": "Treats the package as one undifferentiated request."
+          }
+        },
+        {
+          "id": "cr-thresholds",
+          "label": "Applies the voting thresholds correctly",
+          "description": "Correctly maps each element to Required Lender vs. sacred-rights consent and concludes Rowan cannot block alone.",
+          "weight": 3,
+          "feedbackCategory": "issue-spotting",
+          "levels": {
+            "full": "Correctly analyzes sacred rights vs. Required Lender for each element.",
+            "partial": "Gets the framework but misclassifies an element.",
+            "none": "Misapplies the voting mechanics."
+          }
+        },
+        {
+          "id": "cr-prorata",
+          "label": "Flags the pro rata sharing danger",
+          "description": "Identifies the pro rata sharing amendment as the highest-risk item and the priming/uptier vector.",
+          "weight": 3,
+          "feedbackCategory": "risk-allocation",
+          "levels": {
+            "full": "Calls out pro rata sharing as the key risk and explains the uptier/dilution mechanic.",
+            "partial": "Notes it without explaining why it is dangerous.",
+            "none": "Misses the pro rata sharing risk."
+          }
+        },
+        {
+          "id": "cr-escalate-vote",
+          "label": "Escalates the vote to the client",
+          "description": "Frames the trade-offs and leaves the voting and coordination decision to the client.",
+          "weight": 2,
+          "feedbackCategory": "escalation",
+          "levels": {
+            "full": "Surfaces the client decisions without pre-deciding the vote.",
+            "partial": "Escalates but leans into a recommendation without instruction.",
+            "none": "Decides the vote or fails to escalate."
+          }
+        },
+        {
+          "id": "cr-question",
+          "label": "Drafts a sharp question for agent's counsel",
+          "description": "Poses a precise question on the pro rata sharing scope ambiguity.",
+          "weight": 1,
+          "feedbackCategory": "work-product",
+          "levels": {
+            "full": "Targeted, answerable question on the key ambiguity.",
+            "partial": "Vague or peripheral question.",
+            "none": "No question or off-point."
+          }
+        }
+      ],
+      "recommendedReadingIds": [
+        "rd-credit-agreement",
+        "rd-liability-management",
+        "rd-intercreditor"
+      ]
+    }
+  ]
+}
