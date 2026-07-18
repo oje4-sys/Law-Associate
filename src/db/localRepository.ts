@@ -22,9 +22,30 @@ const KEYS = {
   attemptSeq: "fs.attemptSeq",
 } as const;
 
+// In-memory fallback used when localStorage is unavailable (e.g. a sandboxed
+// frame or privacy mode). Keeps the app fully functional for the session even
+// if nothing can be persisted to disk.
+const memory = new Map<string, string>();
+
+function getRaw(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return memory.get(key) ?? null;
+  }
+}
+
+function setRaw(key: string, value: string): void {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    memory.set(key, value);
+  }
+}
+
 function read<T>(key: string, fallback: T): T {
   try {
-    const raw = localStorage.getItem(key);
+    const raw = getRaw(key);
     return raw ? (JSON.parse(raw) as T) : fallback;
   } catch {
     return fallback;
@@ -32,12 +53,12 @@ function read<T>(key: string, fallback: T): T {
 }
 
 function write(key: string, value: unknown): void {
-  localStorage.setItem(key, JSON.stringify(value));
+  setRaw(key, JSON.stringify(value));
 }
 
 export class LocalRepository implements Repository {
   async init(): Promise<void> {
-    if (localStorage.getItem(KEYS.profile) === null) {
+    if (getRaw(KEYS.profile) === null) {
       write(KEYS.profile, { displayName: "Associate" });
     }
   }

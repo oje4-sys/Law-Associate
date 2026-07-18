@@ -39,27 +39,60 @@ lawyer needs them to do the legal work.
 - A **localStorage fallback** so the app runs and is verifiable in a plain
   browser (`npm run dev`) without native compilation
 
-## Running
+## Getting the desktop app
+
+This is a **downloadable desktop application**, not a website. There are two
+ways to get the installer for your computer.
+
+### Option A — download a pre-built installer (no toolchain needed)
+
+A GitHub Actions workflow (`.github/workflows/build-desktop.yml`) builds native
+installers for **macOS (Apple Silicon + Intel), Windows, and Linux** on GitHub's
+runners. It runs automatically on pushes to the development branch and can also
+be started manually from the repo's **Actions** tab ("Build desktop installers"
+→ *Run workflow*).
+
+1. Open the repo's **Actions** tab and select the latest "Build desktop
+   installers" run.
+2. Download the artifact for your platform (`installers-macos-apple-silicon`,
+   `installers-windows`, etc.).
+3. Install:
+   - **macOS**: open the `.dmg` and drag the app to Applications. The build is
+     unsigned, so the first launch needs right-click → **Open** (or
+     *System Settings → Privacy & Security → Open Anyway*).
+   - **Windows**: run the `.msi`/setup `.exe`. Unsigned, so SmartScreen shows
+     *"More info → Run anyway."*
+   - **Linux**: the `.AppImage` (mark executable and run) or `.deb`.
+
+Pushing a `v*` tag additionally publishes a draft GitHub **Release** with the
+installers attached.
+
+### Option B — build it yourself locally
+
+Requires [Node.js](https://nodejs.org) and the
+[Rust toolchain](https://rustup.rs) (plus the
+[Tauri system prerequisites](https://tauri.app/start/prerequisites/) for your OS):
 
 ```bash
 npm install
-
-# Web/dev mode — runs the full UI in a browser using the localStorage backend.
-npm run dev            # http://localhost:1420
-
-# Desktop mode — real SQLite via Tauri (requires the Rust toolchain + Tauri
-# system dependencies for your platform).
-npm run tauri:dev
-
-# Type-check + production web build
-npm run build
+npm run tauri:build     # outputs the installer under src-tauri/target/release/bundle/
 ```
 
-App icons for a desktop bundle are generated from a seed image:
+## Developing
 
 ```bash
-node scripts/make-icon.mjs          # writes scripts/app-icon.png
-npx tauri icon scripts/app-icon.png # generates src-tauri/icons/*
+npm install
+npm run dev             # web preview in a browser (localStorage backend) — http://localhost:1420
+npm run tauri:dev       # the real desktop app with SQLite, hot-reloading
+npm run build           # type-check + production web build
+```
+
+App icons are committed under `src-tauri/icons/`. To regenerate them from a new
+seed image:
+
+```bash
+node scripts/make-icon.mjs           # writes scripts/app-icon.png
+npx tauri icon scripts/app-icon.png  # regenerates src-tauri/icons/*
 ```
 
 ## The MVP includes
