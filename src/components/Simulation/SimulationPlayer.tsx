@@ -1,14 +1,14 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getSimulation } from "../../data/simulations";
 import { TRACK_BY_ID } from "../../data/tracks";
-import { LEGAL_ISSUE_BY_ID } from "../../data/legalIssues";
 import { READINGS } from "../../data/readings";
 import { useRepository } from "../../context/RepositoryContext";
 import {
-  BAND_LABEL,
-  bandInfo,
+  aggregateMatter,
   scoreRubric,
+  type BeatScore,
+  type MatterResult,
   type ScoreBand,
 } from "../../rubric/scoring";
 import type { Attempt } from "../../types";
@@ -17,27 +17,32 @@ import { ReviewPanel } from "./ReviewPanel";
 import { RubricPanel } from "./RubricPanel";
 import { ResultPanel } from "./ResultPanel";
 
-type Step = "brief" | "model" | "rubric" | "result";
+type Phase = "draft" | "review" | "assess";
 
-const STEPS: { id: Step; label: string }[] = [
-  { id: "brief", label: "1 · Review & draft" },
-  { id: "model", label: "2 · Model answer" },
-  { id: "rubric", label: "3 · Self-assess" },
-  { id: "result", label: "4 · Results" },
-];
+const SIDE_LABEL = {
+  lender: "Lender side",
+  borrower: "Borrower side",
+  sponsor: "Sponsor side",
+  agent: "Agent side",
+  other: "Other",
+} as const;
 
 export function SimulationPlayer() {
   const { id = "" } = useParams();
   const simulation = getSimulation(id);
   const { markInProgress, recordAttempt, getAttempts } = useRepository();
 
-  const [step, setStep] = useState<Step>("brief");
-  const [answer, setAnswer] = useState("");
-  const [selections, setSelections] = useState<Record<string, ScoreBand>>({});
+  const [beatIndex, setBeatIndex] = useState(0);
+  const [phase, setPhase] = useState<Phase>("draft");
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [selections, setSelections] = useState<
+    Record<string, Record<string, ScoreBand>>
+  >({});
+  const [beatScores, setBeatScores] = useState<BeatScore[]>([]);
+  const [matterResult, setMatterResult] = useState<MatterResult | null>(null);
   const [attempts, setAttempts] = useState<Attempt[]>([]);
   const [saving, setSaving] = useState(false);
 
-  // Mark the simulation in progress the first time it is opened.
   useEffect(() => {
     if (simulation) {
       void markInProgress(simulation.id, simulation.track);
@@ -46,20 +51,13 @@ export function SimulationPlayer() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [simulation?.id]);
 
-  const result = useMemo(
-    () =>
-      simulation ? scoreRubric(simulation.rubric, selections) : null,
-    [simulation, selections],
-  );
-
   if (!simulation) {
     return (
       <div className="page">
         <div className="empty-state card">
           <h2>Simulation not found</h2>
           <p className="muted">
-            We couldn't find that simulation. It may not be part of this build
-            yet.
+            We couldn't find that matter. It may not be part of this build yet.
           </p>
           <Link className="btn btn-primary" to="/curriculum">
             Back to curriculum
@@ -73,119 +71,182 @@ export function SimulationPlayer() {
   const readings = READINGS.filter((r) =>
     simulation.recommendedReadingIds.includes(r.id),
   );
-  const issueCategories = simulation.legalIssues
-    .map((li) => LEGAL_ISSUE_BY_ID[li.taxonomyId])
-    .filter(Boolean);
+  const beat = simulation.beats[beatIndex];
+  const beatSelections = selections[beat.id] ?? {};
+  const beatResult = scoreRubric(beat.rubric, beatSelections);
+  const isLastBeat = beatIndex === simulation.beats.length - 1;
 
-  async function handleScore() {
-    if (!simulation || !result) return;
-    setSaving(true);
-    try {
-      await recordAttempt({
-        simulationId: simulation.id,
-        track: simulation.track,
-        answer,
-        selfScore: result.score,
-        maxScore: result.maxScore,
-      });
-      const fresh = await getAttempts(simulation.id);
-      setAttempts(fresh);
-      setStep("result");
-    } finally {
-      setSaving(false);
+  function setAnswer(value: string) {
+    setAnswers((prev) => ({ ...prev, [beat.id]: value }));
+  }
+
+  function selectBand(criterionId: string, band: ScoreBand) {
+    setSelections((prev) => ({
+      ...prev,
+      [beat.id]: { ...(prev[beat.id] ?? {}), [criterionId]: band },
+    }));
+  }
+
+  async function finishBeat() {
+    if (!simulation) return;
+    const record: BeatScore = {
+      beatId: beat.id,
+      beatTitle: beat.title,
+      result: beatResult,
+    };
+    const nextScores = [...beatScores, record];
+
+    if (isLastBeat) {
+      setSaving(true);
+      try {
+        const matter = aggregateMatter(nextScores);
+        setMatterResult(matter);
+        const transcript = simulation.beats
+          .map(
+            (b, i) =>
+              `# Beat ${i + 1}: ${b.title}\n${answers[b.id]?.trim() || "(no answer)"}`,
+          )
+          .join("\n\n");
+        await recordAttempt({
+          simulationId: simulation.id,
+          track: simulation.track,
+          answer: transcript,
+          selfScore: matter.score,
+          maxScore: matter.maxScore,
+        });
+        setAttempts(await getAttempts(simulation.id));
+      } finally {
+        setSaving(false);
+      }
+    } else {
+      setBeatScores(nextScores);
+      setBeatIndex((i) => i + 1);
+      setPhase("draft");
     }
+    window.scrollTo({ top: 0 });
   }
 
   function handleRetry() {
+    setBeatIndex(0);
+    setPhase("draft");
+    setAnswers({});
     setSelections({});
-    setAnswer("");
-    setStep("brief");
+    setBeatScores([]);
+    setMatterResult(null);
     window.scrollTo({ top: 0 });
   }
 
   return (
     <div className="page sim-page">
       <div className="sim-topbar">
-        <div>
-          <Link className="link back-link" to="/curriculum">
-            ← Curriculum
-          </Link>
-          <h1 className="sim-title">{simulation.title}</h1>
-          <div className="sim-meta">
-            <span className="badge badge-track">{track.shortTitle}</span>
-            <span className="badge badge-soft">{simulation.taskType}</span>
-            <span className="muted small">
-              {simulation.difficulty} · {simulation.estimatedMinutes} min
-            </span>
-          </div>
+        <Link className="link back-link" to="/curriculum">
+          ← Curriculum
+        </Link>
+        <h1 className="sim-title">{simulation.title}</h1>
+        <div className="sim-meta">
+          <span className="badge badge-track">{track.shortTitle}</span>
+          <span className="badge badge-soft">{simulation.taskType}</span>
+          <span className="muted small">
+            {simulation.difficulty} · {simulation.estimatedMinutes} min
+          </span>
         </div>
       </div>
 
-      <ol className="stepper" aria-label="Simulation steps">
-        {STEPS.map((s) => {
-          const active = s.id === step;
-          const idx = STEPS.findIndex((x) => x.id === step);
-          const done = STEPS.findIndex((x) => x.id === s.id) < idx;
-          return (
-            <li
-              key={s.id}
-              className={
-                "step" +
-                (active ? " step--active" : "") +
-                (done ? " step--done" : "")
-              }
-            >
-              {s.label}
-            </li>
-          );
-        })}
-      </ol>
+      {!matterResult && (
+        <section className="card matter-header">
+          <div className="matter-header-grid">
+            <div>
+              <span className="eyebrow">The matter</span>
+              <p className="prose small">{simulation.overview}</p>
+            </div>
+            <div className="matter-client">
+              <span className="eyebrow">Client</span>
+              <strong>{simulation.client.name}</strong>
+              <div className="chip-row">
+                <span className="badge badge-side">
+                  {SIDE_LABEL[simulation.client.side]}
+                </span>
+              </div>
+              <p className="prose small muted">{simulation.client.type}</p>
+              <p className="prose small">
+                <strong>Objective:</strong> {simulation.client.objective}
+              </p>
+            </div>
+          </div>
+          <p className="prose small role-line">
+            <strong>Your seat:</strong> {simulation.role}
+          </p>
+        </section>
+      )}
 
-      {step === "brief" && (
+      {!matterResult && (
+        <ol className="stepper beat-stepper" aria-label="Matter beats">
+          {simulation.beats.map((b, i) => {
+            const active = i === beatIndex;
+            const done = i < beatIndex;
+            return (
+              <li
+                key={b.id}
+                className={
+                  "step" +
+                  (active ? " step--active" : "") +
+                  (done ? " step--done" : "")
+                }
+              >
+                <span className="step-num">Beat {i + 1}</span>
+                <span className="step-title">{b.title}</span>
+              </li>
+            );
+          })}
+        </ol>
+      )}
+
+      {!matterResult && phase === "draft" && (
         <BriefPanel
           simulation={simulation}
-          issueCategories={issueCategories}
-          answer={answer}
+          beat={beat}
+          beatNumber={beatIndex + 1}
+          totalBeats={simulation.beats.length}
+          answer={answers[beat.id] ?? ""}
           onAnswerChange={setAnswer}
           onSubmit={() => {
-            setStep("model");
+            setPhase("review");
             window.scrollTo({ top: 0 });
           }}
         />
       )}
 
-      {step === "model" && (
+      {!matterResult && phase === "review" && (
         <ReviewPanel
-          simulation={simulation}
-          answer={answer}
-          readings={readings}
-          onBack={() => setStep("brief")}
+          beat={beat}
+          answer={answers[beat.id] ?? ""}
+          readings={isLastBeat ? readings : []}
+          onBack={() => setPhase("draft")}
           onNext={() => {
-            setStep("rubric");
+            setPhase("assess");
             window.scrollTo({ top: 0 });
           }}
         />
       )}
 
-      {step === "rubric" && result && (
+      {!matterResult && phase === "assess" && (
         <RubricPanel
-          simulation={simulation}
-          selections={selections}
-          onSelect={(criterionId, band) =>
-            setSelections((prev) => ({ ...prev, [criterionId]: band }))
-          }
-          liveScore={result.score}
-          onBack={() => setStep("model")}
-          onScore={handleScore}
+          beat={beat}
+          selections={beatSelections}
+          onSelect={selectBand}
+          liveScore={beatResult.score}
+          isLastBeat={isLastBeat}
           saving={saving}
-          bandLabels={BAND_LABEL}
+          onBack={() => setPhase("review")}
+          onFinish={finishBeat}
         />
       )}
 
-      {step === "result" && result && (
+      {matterResult && (
         <ResultPanel
-          result={result}
-          bandInfo={bandInfo(result.band)}
+          simulation={simulation}
+          result={matterResult}
+          readings={readings}
           attempts={attempts}
           onRetry={handleRetry}
         />

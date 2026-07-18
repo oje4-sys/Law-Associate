@@ -1,5 +1,4 @@
-import type { Reading, Simulation } from "../../types";
-import { LEGAL_ISSUE_BY_ID } from "../../data/legalIssues";
+import type { AiFlaw, Beat, Reading } from "../../types";
 
 const SEVERITY_LABEL = {
   critical: "Critical",
@@ -14,8 +13,15 @@ const AUDIENCE_LABEL = {
   client: "Client",
 } as const;
 
+const FLAW_LABEL: Record<AiFlaw["type"], string> = {
+  missed: "Missed",
+  "over-flagged": "Over-flagged",
+  wrong: "Wrong",
+  misframed: "Misframed",
+};
+
 interface ReviewPanelProps {
-  simulation: Simulation;
+  beat: Beat;
   answer: string;
   readings: Reading[];
   onBack: () => void;
@@ -23,7 +29,7 @@ interface ReviewPanelProps {
 }
 
 export function ReviewPanel({
-  simulation,
+  beat,
   answer,
   readings,
   onBack,
@@ -41,25 +47,41 @@ export function ReviewPanel({
           </section>
           <section className="card model-card">
             <span className="eyebrow">Model answer</span>
-            <pre className="answer-readback model">{simulation.modelAnswer}</pre>
+            <pre className="answer-readback model">{beat.modelAnswer}</pre>
           </section>
         </div>
 
+        {beat.aiWorkProduct && (
+          <section className="card ai-flaws-card">
+            <span className="eyebrow">
+              What the AI draft got wrong — did you catch these?
+            </span>
+            <ul className="flaw-list">
+              {beat.aiWorkProduct.flaws.map((f) => (
+                <li key={f.id} className="flaw">
+                  <div className="flaw-head">
+                    <span className={`badge flaw flaw-${f.type}`}>
+                      {FLAW_LABEL[f.type]}
+                    </span>
+                    <strong>{f.label}</strong>
+                  </div>
+                  <p className="prose small">{f.explanation}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <section className="card">
-          <span className="eyebrow">Red flags to identify</span>
+          <span className="eyebrow">Issues to identify</span>
           <ul className="redflag-list">
-            {simulation.redFlags.map((rf) => (
+            {beat.redFlags.map((rf) => (
               <li key={rf.id} className="redflag">
                 <div className="redflag-head">
-                  <span
-                    className={`badge sev sev-${rf.severity}`}
-                    title={rf.severity}
-                  >
+                  <span className={`badge sev sev-${rf.severity}`}>
                     {SEVERITY_LABEL[rf.severity]}
                   </span>
-                  <span
-                    className={`badge mat mat-${rf.materiality}`}
-                  >
+                  <span className={`badge mat mat-${rf.materiality}`}>
                     {rf.materiality === "major" ? "Major issue" : "Minor point"}
                   </span>
                   <strong className="redflag-label">{rf.label}</strong>
@@ -69,43 +91,43 @@ export function ReviewPanel({
             ))}
           </ul>
         </section>
-
-        <section className="card">
-          <span className="eyebrow">Questions to raise</span>
-          <ul className="question-list">
-            {simulation.questionsToRaise.map((q) => (
-              <li key={q.id}>
-                <div className="question-head">
-                  <span className="badge badge-audience">
-                    {AUDIENCE_LABEL[q.audience]}
-                  </span>
-                  <strong>{q.question}</strong>
-                </div>
-                <p className="prose small muted">{q.rationale}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
       </div>
 
       <aside className="sim-aside">
-        <section className="card">
-          <span className="eyebrow">Legal issues, explained</span>
-          <ul className="legal-issue-list">
-            {simulation.legalIssues.map((li, i) => {
-              const cat = LEGAL_ISSUE_BY_ID[li.taxonomyId];
-              return (
-                <li key={i}>
-                  {cat && <span className="badge badge-issue">{cat.label}</span>}
+        {beat.clarifyingQuestions.length > 0 && (
+          <section className="card">
+            <span className="eyebrow">Questions worth raising</span>
+            <ul className="clarify-list">
+              {beat.clarifyingQuestions.map((q) => (
+                <li key={q.id}>
                   <p className="prose small">
-                    <strong>{li.issue}</strong>
+                    <strong>{q.question}</strong>
                   </p>
-                  <p className="prose small muted">{li.whyItMatters}</p>
+                  <p className="prose small muted">{q.whyItMatters}</p>
                 </li>
-              );
-            })}
-          </ul>
-        </section>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {beat.escalationPoints.length > 0 && (
+          <section className="card">
+            <span className="eyebrow">What to escalate</span>
+            <ul className="question-list">
+              {beat.escalationPoints.map((e) => (
+                <li key={e.id}>
+                  <div className="question-head">
+                    <span className="badge badge-audience">
+                      {AUDIENCE_LABEL[e.audience]}
+                    </span>
+                    <strong>{e.point}</strong>
+                  </div>
+                  <p className="prose small muted">{e.rationale}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {readings.length > 0 && (
           <section className="card">
@@ -127,7 +149,7 @@ export function ReviewPanel({
             ← Back to my draft
           </button>
           <button className="btn btn-primary" onClick={onNext}>
-            Score my work →
+            Score this beat →
           </button>
         </div>
       </aside>

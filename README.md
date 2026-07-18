@@ -4,12 +4,28 @@ A **local-first desktop legal-training simulator** for JD students and incoming
 transactional associates in **leveraged finance, structured finance, private
 credit & capital solutions, and private funds**.
 
-The platform trains **legal judgment, not investment judgment**. Each simulation
-puts the learner in a junior associate's seat on a synthetic deal and trains a
-specific legal skill: reading deal documents, spotting legal and drafting
-issues, assessing risk allocation, understanding client incentives, deciding
-what to escalate, and producing useful junior-associate work product. Finance
-concepts appear only to the extent a lawyer needs them to do the legal work.
+The platform trains **legal judgment, not investment judgment**, for an
+**AI-driven practice** in which the rote work (mechanical review, first drafts,
+"duping out" documents) is increasingly automated. What is left — and what is
+now scarce — is judgment: knowing what actually matters and why, **supervising
+and correcting AI output**, deciding what to escalate, **asking the right
+questions when the instruction is thin**, and advising under commercial
+constraint.
+
+Each simulation is not a single exercise but a **matter that unfolds over
+several beats**. Each beat can put the learner in a different seat:
+
+- **Reason from the raw documents** — you're the first set of eyes.
+- **Supervise an AI first-pass draft** — an AI produced a confident, ~80%-right
+  review with planted misses, over-flags, and misreads; your job is to catch
+  what it got wrong before anyone relies on it.
+- **React** — the ask changes mid-matter (a markup arrives, the client concedes
+  a point on a live call) and you re-prioritize.
+
+Instructions arrive **deliberately underspecified**, as they do in practice, so
+part of the score is knowing what to ask back and what to escalate rather than
+proceeding on a wrong assumption. Finance concepts appear only to the extent a
+lawyer needs them to do the legal work.
 
 > **All deal scenarios, parties, and document excerpts are entirely fictional
 > and synthetic**, written solely for training. Nothing here reflects any real
@@ -52,26 +68,40 @@ npx tauri icon scripts/app-icon.png # generates src-tauri/icons/*
    "pick up where you left off" prompt, and per-track completion.
 2. **Curriculum map** — four legal-practice tracks with learning objectives and
    a sequenced list of simulations per track.
-3. **Simulation player** — a four-step flow:
-   - **Review & draft** — deal scenario, client identity & objective, your role,
-     the senior associate's instruction, synthetic document packet, the task and
-     expected work product, finance concepts you may need, the legal issues in
-     play, and a free-text work-product box.
-   - **Model answer** — your draft side-by-side with a worked model answer, the
-     red flags to identify (tagged by severity and major-vs-minor), the
-     questions to raise (tagged by audience), the legal issues explained, and
-     recommended reading.
-   - **Self-assess** — score your work against the rubric; each criterion maps
-     to a legal-practice skill.
-   - **Results** — normalized score, performance band, a **skills profile**
-     rolled up by feedback category, criterion detail, and attempt history.
+3. **Simulation player** — a matter that unfolds over beats. For each beat:
+   - **Review & draft** — the development (what just happened), the
+     deliberately-thin ask, any new synthetic documents, an **AI first-pass
+     draft to check** on supervise beats, the task and expected work product,
+     and a free-text work-product box that prompts you to surface assumptions
+     and questions before diving in.
+   - **Model answer** — your draft side-by-side with a worked model; on
+     supervise beats, **what the AI got wrong** (missed / over-flagged / wrong /
+     misframed); the issues to identify (tagged by severity and major-vs-minor);
+     the questions worth raising and what to escalate (tagged by audience).
+   - **Self-assess** — score the beat against its rubric; each criterion maps to
+     a legal-practice skill.
+   - After the last beat, **matter results** — an overall score, performance
+     band, a beat-by-beat breakdown, a **skills profile** pooled across every
+     beat, the legal issues the matter trained, and attempt history.
 4. **Glossary** — finance/deal terms defined for the reviewing lawyer, with a
    search and track filter.
 5. **Reading recommendations** — public, educational study references by track.
-6. **Seed content** — five fully authored Leveraged Finance Legal Practice
-   simulations (term-sheet review → issue list; commitment-letter
-   conditionality; EBITDA definition review; guarantee/collateral coverage;
-   amendment & waiver voting analysis).
+6. **Seed content** — two fully authored Leveraged Finance matters, drafted to
+   prove the model end to end:
+   - **Project Delta** (3 beats, spanning all three seats) — a private credit
+     term sheet lands at 6pm with a two-line partner email (reason from
+     scratch); overnight an AI review tool ran it and you must correct its
+     issue list (supervise AI); then the client concedes covenant-lite on a
+     live call and you advise, in the moment, on what to hold the line on
+     (react).
+   - **Project Kestrel** (2 beats) — an amendment & waiver request where the AI
+     summary is confidently wrong on the vote and misses the buried pro-rata
+     sharing danger (supervise AI); then the client asks how to vote (react).
+
+   The synthetic documents are drafted to read like real instruments (term-sheet
+   formatting and defined-term density, amendment recitals and operative
+   sections, an internal email, call notes). The remaining tracks and additional
+   matters are scaffolded for authoring to this same standard.
 
 ## Folder structure
 
@@ -82,7 +112,9 @@ src/
 ├── components/            # UI components, grouped by screen
 │   ├── Dashboard/
 │   ├── Curriculum/
-│   ├── Simulation/        # SimulationPlayer + Brief/Review/Rubric/Result panels
+│   ├── Simulation/        # SimulationPlayer (matter runner) + per-beat
+│   │                      #   Brief/Review/Rubric panels, Matter result,
+│   │                      #   Document + AI-draft blocks
 │   ├── Glossary/
 │   ├── Readings/
 │   └── common/
@@ -114,15 +146,22 @@ src-tauri/                 # Rust/Tauri shell
 
 ## Data model
 
-- **Simulation** (`src/types`) — scenario, client, role, senior instruction,
-  document excerpts, task, expected work product, legal issues (taxonomy-tagged),
-  finance concepts, red flags (severity + materiality), questions to raise
-  (audience-tagged), model answer, rubric, and recommended reading.
+- **Simulation** (`src/types`) — a matter: overview, client, role, and an
+  ordered list of **beats**, plus matter-level finance concepts, legal issues
+  (taxonomy-tagged), and recommended reading.
+- **Beat** — one step of the matter: a `seat` (`from-scratch` / `supervise-ai` /
+  `react`), the development, the (underspecified) instruction, document
+  excerpts, an optional **AI work product** (with the planted `flaws` to catch),
+  the task and expected work product, clarifying questions, red flags
+  (severity + materiality), escalation points (audience-tagged), a model answer,
+  and its own rubric.
 - **Legal-issue taxonomy** (`src/data/legalIssues.ts`) — the issue categories
   simulations tag, so the curriculum is navigable by legal skill.
-- **Feedback categories** (`src/rubric/feedbackCategories.ts`) — the nine
-  legal-practice skills the platform evaluates; every rubric criterion maps to
-  one, producing a per-attempt skills profile.
+- **Feedback categories** (`src/rubric/feedbackCategories.ts`) — the eleven
+  legal-practice skills the platform evaluates (including *asking the right
+  questions* and *supervising AI output*); every rubric criterion maps to one,
+  and `aggregateMatter` pools them across beats into a per-attempt skills
+  profile.
 
 ## Database schema
 

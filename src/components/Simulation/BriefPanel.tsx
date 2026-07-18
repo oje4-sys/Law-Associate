@@ -1,18 +1,28 @@
 import { useState } from "react";
-import type { LegalIssueCategory, Simulation } from "../../types";
+import type { Beat, Simulation } from "../../types";
 import { DocumentBlock } from "./DocumentBlock";
+import { AiDraftBlock } from "./AiDraftBlock";
 
-const SIDE_LABEL: Record<Simulation["client"]["side"], string> = {
-  lender: "Lender side",
-  borrower: "Borrower side",
-  sponsor: "Sponsor side",
-  agent: "Agent side",
-  other: "Other",
+const SEAT_LABEL: Record<Beat["seat"], string> = {
+  "from-scratch": "Reason from the documents",
+  "supervise-ai": "Supervise the AI draft",
+  react: "React — the situation just changed",
+};
+
+const SEAT_HINT: Record<Beat["seat"], string> = {
+  "from-scratch":
+    "You are the first set of eyes. Work from the raw documents.",
+  "supervise-ai":
+    "An AI produced a first pass. Your job is to catch what it got wrong before anyone relies on it.",
+  react:
+    "New information has arrived. Re-read the situation and adjust — don't just repeat your earlier take.",
 };
 
 interface BriefPanelProps {
   simulation: Simulation;
-  issueCategories: LegalIssueCategory[];
+  beat: Beat;
+  beatNumber: number;
+  totalBeats: number;
   answer: string;
   onAnswerChange: (value: string) => void;
   onSubmit: () => void;
@@ -20,7 +30,9 @@ interface BriefPanelProps {
 
 export function BriefPanel({
   simulation,
-  issueCategories,
+  beat,
+  beatNumber,
+  totalBeats,
   answer,
   onAnswerChange,
   onSubmit,
@@ -31,50 +43,55 @@ export function BriefPanel({
   return (
     <div className="sim-grid">
       <div className="sim-main">
-        <section className="card">
-          <span className="eyebrow">Deal scenario</span>
-          <p className="prose">{simulation.scenario}</p>
+        <section className={`card seat-card seat-${beat.seat}`}>
+          <div className="seat-head">
+            <span className="badge badge-seat">
+              Beat {beatNumber}/{totalBeats}
+            </span>
+            <strong>{SEAT_LABEL[beat.seat]}</strong>
+          </div>
+          <p className="muted small seat-hint">{SEAT_HINT[beat.seat]}</p>
         </section>
 
-        <div className="two-col">
-          <section className="card client-card">
-            <span className="eyebrow">Client</span>
-            <h3>{simulation.client.name}</h3>
-            <div className="chip-row">
-              <span className="badge badge-side">
-                {SIDE_LABEL[simulation.client.side]}
-              </span>
-              <span className="muted small">{simulation.client.type}</span>
-            </div>
-            <p className="prose small">
-              <strong>Objective:</strong> {simulation.client.objective}
-            </p>
-          </section>
-
-          <section className="card">
-            <span className="eyebrow">Your role</span>
-            <p className="prose small">{simulation.role}</p>
-          </section>
-        </div>
+        <section className="card">
+          <span className="eyebrow">What's happening</span>
+          <p className="prose">{beat.development}</p>
+        </section>
 
         <section className="card instruction-card">
-          <span className="eyebrow">Instruction from the senior associate</span>
-          <p className="prose">{simulation.seniorInstruction}</p>
+          <span className="eyebrow">The ask</span>
+          <p className="prose">{beat.instruction}</p>
+          <p className="muted small underspecified-note">
+            ⚠ Real instructions are often thin. Part of the job is deciding what
+            to ask back and what to assume — don't just guess silently.
+          </p>
         </section>
 
-        <section>
-          <span className="eyebrow block-eyebrow">Document packet</span>
-          {simulation.documents.map((doc) => (
-            <DocumentBlock key={doc.id} document={doc} />
-          ))}
-        </section>
+        {beat.documents.length > 0 && (
+          <section>
+            <span className="eyebrow block-eyebrow">
+              {beat.documents.length === 1 ? "Document" : "Documents"}
+            </span>
+            {beat.documents.map((doc) => (
+              <DocumentBlock key={doc.id} document={doc} />
+            ))}
+          </section>
+        )}
+
+        {beat.aiWorkProduct && (
+          <section>
+            <span className="eyebrow block-eyebrow">
+              AI first-pass draft to check
+            </span>
+            <AiDraftBlock ai={beat.aiWorkProduct} />
+          </section>
+        )}
 
         <section className="card task-card">
           <span className="eyebrow">Your task</span>
-          <p className="prose">{simulation.task}</p>
+          <p className="prose">{beat.task}</p>
           <p className="prose small muted">
-            <strong>Expected work product:</strong>{" "}
-            {simulation.expectedWorkProduct}
+            <strong>Expected work product:</strong> {beat.expectedWorkProduct}
           </p>
         </section>
 
@@ -87,8 +104,8 @@ export function BriefPanel({
             className="answer-input"
             value={answer}
             onChange={(e) => onAnswerChange(e.target.value)}
-            placeholder="Draft your issue list / memo here. Write as if a senior associate will read it — prioritize, be specific, and flag what to escalate."
-            rows={16}
+            placeholder="Start with any assumptions you're making or questions you'd raise given the thin ask, then give your analysis. Write as if a senior associate will read it."
+            rows={14}
           />
           <div className="answer-actions">
             <button
@@ -96,7 +113,7 @@ export function BriefPanel({
               onClick={onSubmit}
               disabled={wordCount === 0}
             >
-              Submit &amp; see model answer →
+              Submit &amp; compare →
             </button>
             {wordCount === 0 && (
               <span className="muted small">
@@ -120,21 +137,6 @@ export function BriefPanel({
           </ul>
         </section>
 
-        <section className="card">
-          <span className="eyebrow">Legal issues in play</span>
-          <div className="tag-cloud">
-            {issueCategories.map((cat) => (
-              <span key={cat.id} className="badge badge-issue" title={cat.description}>
-                {cat.label}
-              </span>
-            ))}
-          </div>
-          <p className="muted small">
-            These are the categories of legal issue this exercise trains. The
-            specifics are for you to spot.
-          </p>
-        </section>
-
         <section className="card hint-card">
           <button
             className="hint-toggle"
@@ -146,11 +148,11 @@ export function BriefPanel({
           {showHints && (
             <div className="hint-body">
               <p className="muted small">
-                Things a strong reviewer would be looking for (labels only — the
-                analysis is still yours):
+                What a strong reviewer would be looking for here (labels only —
+                the analysis is still yours):
               </p>
               <ul className="hint-list">
-                {simulation.redFlags.map((rf) => (
+                {beat.redFlags.map((rf) => (
                   <li key={rf.id}>{rf.label}</li>
                 ))}
               </ul>

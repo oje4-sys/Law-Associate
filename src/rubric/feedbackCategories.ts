@@ -50,6 +50,18 @@ export const FEEDBACK_CATEGORIES: FeedbackCategory[] = [
       "Knowing what to raise with a senior associate, partner, specialist, or client.",
   },
   {
+    id: "asking-questions",
+    label: "Asking the right questions",
+    description:
+      "Surfacing ambiguity in a thin instruction instead of proceeding on a wrong assumption.",
+  },
+  {
+    id: "ai-supervision",
+    label: "Supervising AI output",
+    description:
+      "Catching what an AI first-pass draft misses, over-flags, or gets subtly wrong before relying on it.",
+  },
+  {
     id: "work-product",
     label: "Work product quality",
     description:

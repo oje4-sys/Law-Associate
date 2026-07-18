@@ -174,3 +174,73 @@ function aggregateByCategory(perCriterion: CriterionResult[]): CategoryResult[] 
 export function bandInfo(band: PerformanceBand): PerformanceBandInfo {
   return PERFORMANCE_BANDS.find((b) => b.id === band) ?? PERFORMANCE_BANDS[3];
 }
+
+/** A per-beat score paired with the beat it belongs to. */
+export interface BeatScore {
+  beatId: string;
+  beatTitle: string;
+  result: ScoreResult;
+}
+
+export interface MatterResult {
+  /** Overall score: the mean of the beat scores, 0–100. */
+  score: number;
+  maxScore: number;
+  band: PerformanceBand;
+  /** Skills profile aggregated across every criterion in every beat. */
+  perCategory: CategoryResult[];
+  perBeat: BeatScore[];
+}
+
+/**
+ * Aggregate a matter's per-beat results into one overall score and a combined
+ * skills profile. Beats are weighted equally so a long final beat does not
+ * dominate a short opening one; the skills profile pools all criteria across
+ * beats by category.
+ */
+export function aggregateMatter(beatScores: BeatScore[]): MatterResult {
+  if (beatScores.length === 0) {
+    return {
+      score: 0,
+      maxScore: 100,
+      band: "needs-work",
+      perCategory: [],
+      perBeat: [],
+    };
+  }
+
+  const score = Math.round(
+    beatScores.reduce((sum, b) => sum + b.result.score, 0) / beatScores.length,
+  );
+
+  // Pool every criterion result across beats, then re-aggregate by category.
+  const allCriteria = beatScores.flatMap((b) => b.result.perCriterion);
+  const buckets = new Map<
+    FeedbackCategoryId,
+    { earned: number; possible: number }
+  >();
+  for (const r of allCriteria) {
+    const cat = r.criterion.feedbackCategory;
+    const bucket = buckets.get(cat) ?? { earned: 0, possible: 0 };
+    bucket.earned += r.earned;
+    bucket.possible += r.possible;
+    buckets.set(cat, bucket);
+  }
+  const perCategory: CategoryResult[] = Array.from(buckets.entries()).map(
+    ([category, { earned, possible }]) => ({
+      category,
+      label: FEEDBACK_CATEGORY_BY_ID[category]?.label ?? category,
+      percent: possible > 0 ? Math.round((earned / possible) * 100) : null,
+      earned,
+      possible,
+    }),
+  );
+
+  return {
+    score,
+    maxScore: 100,
+    band: bandForScore(score),
+    perCategory,
+    perBeat: beatScores,
+  };
+}

@@ -1032,6 +1032,216 @@ a:hover {
   font-weight: 700;
 }
 
+/* Matter header */
+.matter-header {
+  border-left: 3px solid var(--brand);
+}
+.matter-header-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 20px;
+}
+.matter-client {
+  border-left: 1px solid var(--border);
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.role-line {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* Beat stepper */
+.beat-stepper .step {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-start;
+  min-width: 0;
+}
+.step-num {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.8;
+}
+.step-title {
+  font-size: 0.82rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+}
+
+/* Seat card */
+.seat-card {
+  border-left: 3px solid var(--ink-faint);
+}
+.seat-card.seat-from-scratch {
+  border-left-color: var(--brand);
+}
+.seat-card.seat-supervise-ai {
+  border-left-color: #7c5cbf;
+}
+.seat-card.seat-react {
+  border-left-color: var(--accent);
+}
+.seat-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.badge-seat {
+  background: var(--brand);
+  color: #fff;
+  border-color: transparent;
+}
+.seat-hint {
+  margin: 6px 0 0;
+}
+.underspecified-note {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  background: var(--warn-soft);
+  color: var(--warn);
+  border-radius: var(--radius-sm);
+}
+
+/* AI draft block */
+.ai-block {
+  border: 1px solid #7c5cbf;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--surface);
+  margin-bottom: 12px;
+}
+.ai-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, #7c5cbf 12%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, #7c5cbf 30%, transparent);
+}
+.ai-title {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.badge-ai {
+  background: #7c5cbf;
+  color: #fff;
+  border-color: transparent;
+}
+.ai-banner {
+  padding: 8px 14px;
+  font-size: 0.76rem;
+  color: var(--warn);
+  background: var(--warn-soft);
+  border-bottom: 1px solid var(--border);
+}
+.ai-body {
+  margin: 0;
+  padding: 16px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+/* AI flaw list */
+.flaw-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.flaw-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.badge.flaw-missed {
+  background: var(--crit-soft);
+  color: var(--crit);
+  border-color: transparent;
+}
+.badge.flaw-wrong {
+  background: var(--crit-soft);
+  color: var(--crit);
+  border-color: transparent;
+}
+.badge.flaw-over-flagged {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border-color: transparent;
+}
+.badge.flaw-misframed {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border-color: transparent;
+}
+.ai-flaws-card {
+  border-left: 3px solid #7c5cbf;
+}
+
+.clarify-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.clarify-list li {
+  border-left: 2px solid var(--brand);
+  padding-left: 10px;
+}
+
+/* Beat results */
+.beat-results {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.beat-result-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.beat-result-row:last-child {
+  border-bottom: none;
+}
+.beat-result-index {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  width: 52px;
+  flex-shrink: 0;
+}
+.beat-result-title {
+  flex: 1;
+  font-weight: 500;
+}
+.beat-result-score {
+  font-weight: 700;
+  color: var(--brand);
+}
+
 /* ------------------------------------------------------------------ */
 /* Glossary & readings                                                  */
 /* ------------------------------------------------------------------ */

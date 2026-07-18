@@ -1,44 +1,58 @@
 import { Link } from "react-router-dom";
-import type { Attempt } from "../../types";
-import {
-  BAND_LABEL,
-  type PerformanceBandInfo,
-  type ScoreResult,
-} from "../../rubric/scoring";
+import type { Attempt, Reading, Simulation } from "../../types";
+import { LEGAL_ISSUE_BY_ID } from "../../data/legalIssues";
+import { bandInfo, type MatterResult } from "../../rubric/scoring";
 
 interface ResultPanelProps {
-  result: ScoreResult;
-  bandInfo: PerformanceBandInfo;
+  simulation: Simulation;
+  result: MatterResult;
+  readings: Reading[];
   attempts: Attempt[];
   onRetry: () => void;
 }
 
 export function ResultPanel({
+  simulation,
   result,
-  bandInfo,
+  readings,
   attempts,
   onRetry,
 }: ResultPanelProps) {
+  const band = bandInfo(result.band);
+
   return (
     <div className="result-layout">
-      <section className={`card score-hero score-${bandInfo.id}`}>
+      <section className={`card score-hero score-${band.id}`}>
         <div className="score-dial">
           <span className="score-number">{result.score}</span>
           <span className="score-max">/ 100</span>
         </div>
         <div className="score-copy">
-          <span className={`badge band-badge band-${bandInfo.id}`}>
-            {bandInfo.label}
+          <span className={`badge band-badge band-${band.id}`}>
+            {band.label}
           </span>
-          <p className="prose">{bandInfo.blurb}</p>
+          <p className="prose">{band.blurb}</p>
         </div>
+      </section>
+
+      <section className="card">
+        <span className="eyebrow">How you did, beat by beat</span>
+        <ul className="beat-results">
+          {result.perBeat.map((b, i) => (
+            <li key={b.beatId} className="beat-result-row">
+              <span className="beat-result-index">Beat {i + 1}</span>
+              <span className="beat-result-title">{b.beatTitle}</span>
+              <span className="beat-result-score">{b.result.score}</span>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="card">
         <span className="eyebrow">Skills profile</span>
         <p className="muted small">
-          How your self-assessment breaks down across the legal-practice skills
-          this exercise measures.
+          Your self-assessment across the legal-practice skills this matter
+          measured, pooled across every beat.
         </p>
         <ul className="skills-profile">
           {result.perCategory.map((cat) => (
@@ -59,22 +73,37 @@ export function ResultPanel({
       </section>
 
       <section className="card">
-        <span className="eyebrow">Criterion detail</span>
-        <ul className="criterion-results">
-          {result.perCriterion.map((r) => (
-            <li key={r.criterion.id} className="criterion-result-row">
-              <span className={`dot dot-${r.band}`} aria-hidden />
-              <div>
-                <strong>{r.criterion.label}</strong>
-                <span className="muted small"> — {BAND_LABEL[r.band]}</span>
-              </div>
-              <span className="muted small criterion-points">
-                {Math.round(r.earned)}/{Math.round(r.possible)}
-              </span>
-            </li>
-          ))}
+        <span className="eyebrow">Legal issues this matter trained</span>
+        <ul className="legal-issue-list">
+          {simulation.legalIssues.map((li, i) => {
+            const cat = LEGAL_ISSUE_BY_ID[li.taxonomyId];
+            return (
+              <li key={i}>
+                {cat && <span className="badge badge-issue">{cat.label}</span>}
+                <p className="prose small">
+                  <strong>{li.issue}</strong>
+                </p>
+                <p className="prose small muted">{li.whyItMatters}</p>
+              </li>
+            );
+          })}
         </ul>
       </section>
+
+      {readings.length > 0 && (
+        <section className="card">
+          <span className="eyebrow">Recommended reading</span>
+          <ul className="reading-mini-list">
+            {readings.map((r) => (
+              <li key={r.id}>
+                <strong>{r.title}</strong>
+                <span className="muted small"> · {r.type}</span>
+                <p className="prose small muted">{r.whyItMatters}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {attempts.length > 0 && (
         <section className="card">
@@ -96,7 +125,7 @@ export function ResultPanel({
 
       <div className="result-actions">
         <button className="btn btn-ghost" onClick={onRetry}>
-          ↺ Try again
+          ↺ Run the matter again
         </button>
         <Link className="btn btn-primary" to="/curriculum">
           Back to curriculum →

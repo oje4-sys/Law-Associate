@@ -1,14 +1,19 @@
 // ---------------------------------------------------------------------------
-// Core domain types for the Associate Deal Simulator — a legal training tool.
+// Core domain types for the Associate Deal Simulator — a legal-judgment tool.
 //
-// The platform trains LEGAL judgment for junior transactional associates:
-// reading deal documents, spotting legal and drafting issues, understanding
-// risk allocation and client incentives, deciding what to escalate, and
-// producing useful junior-associate work product. Finance concepts appear only
-// to the extent a lawyer needs them to do the legal work.
+// The platform trains the judgment a transactional associate needs in an
+// AI-driven practice, where the rote work (producing first drafts, mechanical
+// review, "duping out" documents) is increasingly automated. What is left —
+// and what is now scarce — is judgment: knowing what actually matters and why,
+// supervising and correcting AI output, deciding what to escalate, asking the
+// right questions when the instruction is thin, and advising under commercial
+// constraint.
 //
-// These types describe seed content (simulations, glossary, readings,
-// taxonomies) and the learner-progress records persisted to local SQLite.
+// A Simulation is therefore not a single exercise but a MATTER that unfolds
+// over several BEATS. Each beat can put the learner in a different seat:
+// reasoning from the raw documents, supervising an AI-generated first draft, or
+// reacting when the ask changes mid-stream. Instructions are deliberately
+// underspecified, as they are in practice.
 // ---------------------------------------------------------------------------
 
 export type TrackId =
@@ -44,28 +49,28 @@ export type DocType =
   | "side-letter"
   | "subscription-facility-term-sheet"
   | "restructuring-support-agreement"
-  | "dip-term-sheet";
+  | "dip-term-sheet"
+  | "email"
+  | "call-notes";
 
-/** A synthetic document excerpt shown to the learner during a simulation. */
+/** A synthetic document excerpt shown to the learner during a beat. */
 export interface DocumentExcerpt {
   id: string;
-  /** e.g. "Term Sheet — Section 6 (Financial Covenants)". */
   title: string;
   docType: DocType;
-  /** Human-readable label for the document type, e.g. "Term Sheet". */
+  /** Human-readable label, e.g. "Term Sheet" or "Internal email". */
   docTypeLabel: string;
   /** The excerpt body. Plain text; newlines are preserved when rendered. */
   body: string;
 }
 
-/** The client the junior associate is working for in this scenario. */
+/** The client the junior associate is working for in this matter. */
 export interface ClientProfile {
   name: string;
   /** e.g. "Private credit fund (direct lender)". */
   type: string;
-  /** Which side of the deal the client sits on. */
   side: "lender" | "borrower" | "sponsor" | "agent" | "other";
-  /** The client's commercial objective — drives what "good" legal advice is. */
+  /** The client's commercial objective — drives what "good" advice is. */
   objective: string;
 }
 
@@ -73,9 +78,7 @@ export interface ClientProfile {
 export interface LegalIssueRef {
   /** -> LegalIssueCategory.id in the taxonomy. */
   taxonomyId: string;
-  /** The specific issue as it appears in this deal. */
   issue: string;
-  /** Its legal significance / why a lawyer cares. */
   whyItMatters: string;
 }
 
@@ -84,28 +87,85 @@ export interface FinanceConcept {
   /** -> GlossaryEntry.id when a glossary entry exists. */
   glossaryId?: string;
   term: string;
-  /** Why the associate needs this concept to perform the legal task. */
   relevance: string;
 }
 
-/** An issue the learner is expected to spot in the document/scenario. */
+/** A substantive issue the learner is expected to spot. */
 export interface RedFlag {
   id: string;
   label: string;
-  /** What the associate should notice and its legal consequence. */
   explanation: string;
   severity: "watch" | "material" | "critical";
   /** Trains major-vs-minor judgment: a real issue or a minor drafting point. */
   materiality: "major" | "minor";
 }
 
-/** A question the associate should raise, and to whom. */
-export interface QuestionToRaise {
+/**
+ * A clarifying question a strong associate raises BEFORE diving in, because the
+ * instruction was underspecified. Trains the instinct to surface ambiguity
+ * rather than proceed on a wrong assumption.
+ */
+export interface ClarifyingPoint {
   id: string;
   question: string;
+  /** Why assuming instead of asking is dangerous here. */
+  whyItMatters: string;
+}
+
+/** Something to escalate, and to whom. */
+export interface EscalationPoint {
+  id: string;
+  point: string;
   audience: "senior-associate" | "partner" | "specialist-counsel" | "client";
-  /** Why raising it matters / what it protects against. */
   rationale: string;
+}
+
+/** How an AI first-pass draft got something wrong — the thing to catch. */
+export interface AiFlaw {
+  id: string;
+  /** missed = failed to flag; over-flagged = flagged a non-issue;
+   *  wrong = stated the law/mechanic incorrectly; misframed = right fact,
+   *  wrong significance / priority. */
+  type: "missed" | "over-flagged" | "wrong" | "misframed";
+  label: string;
+  explanation: string;
+}
+
+/** An AI-generated draft the associate must supervise and correct. */
+export interface AiWorkProduct {
+  /** e.g. "the firm's AI contract-review assistant". */
+  toolName: string;
+  title: string;
+  /** The draft itself — deliberately ~80% right, with planted problems. */
+  body: string;
+  /** What is actually wrong with it (revealed at review). */
+  flaws: AiFlaw[];
+}
+
+/** The seat the learner sits in for a given beat. */
+export type BeatSeat = "from-scratch" | "supervise-ai" | "react";
+
+/** One step of an unfolding matter. */
+export interface Beat {
+  id: string;
+  sequence: number;
+  title: string;
+  seat: BeatSeat;
+  /** What just happened to move the matter forward (an email, a markup, a call). */
+  development: string;
+  /** The ask — deliberately underspecified. */
+  instruction: string;
+  /** New documents that arrive this beat (may be empty). */
+  documents: DocumentExcerpt[];
+  /** Present for supervise-ai beats: the AI draft to critique. */
+  aiWorkProduct?: AiWorkProduct;
+  task: string;
+  expectedWorkProduct: string;
+  clarifyingQuestions: ClarifyingPoint[];
+  redFlags: RedFlag[];
+  escalationPoints: EscalationPoint[];
+  modelAnswer: string;
+  rubric: RubricCriterion[];
 }
 
 /** Global evaluation dimensions; a criterion maps to exactly one. */
@@ -116,57 +176,45 @@ export type FeedbackCategoryId =
   | "materiality"
   | "business-consequences"
   | "escalation"
+  | "asking-questions"
+  | "ai-supervision"
   | "work-product"
   | "professional-tone"
   | "practical-judgment";
 
-/** A single weighted line item in a simulation's scoring rubric. */
+/** A single weighted line item in a beat's scoring rubric. */
 export interface RubricCriterion {
   id: string;
   label: string;
   description: string;
-  /** Relative weight; criteria weights are normalized at scoring time. */
   weight: number;
-  /** The legal-practice skill this criterion measures. */
   feedbackCategory: FeedbackCategoryId;
-  /** Concrete descriptors for each band, used by the self-assessment UI. */
   levels: {
-    full: string; // full credit
-    partial: string; // half credit
-    none: string; // no credit
+    full: string;
+    partial: string;
+    none: string;
   };
 }
 
+/** A Simulation is a matter that unfolds over beats. */
 export interface Simulation {
   id: string;
   track: TrackId;
-  /** Ordering within a track's curriculum sequence. */
   order: number;
   title: string;
   difficulty: Difficulty;
   estimatedMinutes: number;
-  /** The kind of legal task, e.g. "Issue list", "Term sheet summary". */
+  /** Short descriptor, e.g. "Unfolding matter · 3 beats". */
   taskType: string;
-  /** The deal setup / factual background. */
-  scenario: string;
+  /** The deal at a high level. */
+  overview: string;
   client: ClientProfile;
-  /** The seat the learner is sitting in for this exercise. */
+  /** The seat the learner is sitting in across the matter. */
   role: string;
-  /** The assignment as given by a senior associate or partner. */
-  seniorInstruction: string;
-  documents: DocumentExcerpt[];
-  /** What the learner is being asked to do. */
-  task: string;
-  /** Description of the deliverable's form (issue list, memo, email, etc.). */
-  expectedWorkProduct: string;
-  legalIssues: LegalIssueRef[];
+  beats: Beat[];
+  /** Matter-level supporting reference. */
   financeConcepts: FinanceConcept[];
-  redFlags: RedFlag[];
-  questionsToRaise: QuestionToRaise[];
-  /** A worked "model" response for the learner to compare against. */
-  modelAnswer: string;
-  rubric: RubricCriterion[];
-  /** -> Reading.id; recommended public/educational reading. */
+  legalIssues: LegalIssueRef[];
   recommendedReadingIds: string[];
 }
 
@@ -183,7 +231,6 @@ export interface GlossaryEntry {
   term: string;
   tracks: TrackId[];
   definition: string;
-  /** How the term shows up in a lawyer's document review. */
   practiceNote?: string;
   seeAlso?: string[];
 }
@@ -192,12 +239,10 @@ export interface Reading {
   id: string;
   title: string;
   author?: string;
-  /** e.g. "Treatise", "Practice Guide", "Primer", "Article", "Public filing". */
   type: string;
   tracks: TrackId[];
   difficulty: Difficulty;
   summary: string;
-  /** Why a junior associate should read it. */
   whyItMatters: string;
 }
 
@@ -228,7 +273,6 @@ export interface Attempt {
   createdAt: string;
 }
 
-/** Input shape for recording a new attempt. */
 export interface NewAttempt {
   simulationId: string;
   track: TrackId;

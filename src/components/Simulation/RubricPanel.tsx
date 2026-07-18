@@ -1,45 +1,45 @@
-import type { Simulation } from "../../types";
-import type { ScoreBand } from "../../rubric/scoring";
+import type { Beat } from "../../types";
+import { BAND_LABEL, type ScoreBand } from "../../rubric/scoring";
 import { FEEDBACK_CATEGORY_BY_ID } from "../../rubric/feedbackCategories";
 
 const BANDS: ScoreBand[] = ["full", "partial", "none"];
 
 interface RubricPanelProps {
-  simulation: Simulation;
+  beat: Beat;
   selections: Record<string, ScoreBand>;
   onSelect: (criterionId: string, band: ScoreBand) => void;
   liveScore: number;
-  onBack: () => void;
-  onScore: () => void;
+  isLastBeat: boolean;
   saving: boolean;
-  bandLabels: Record<ScoreBand, string>;
+  onBack: () => void;
+  onFinish: () => void;
 }
 
 export function RubricPanel({
-  simulation,
+  beat,
   selections,
   onSelect,
   liveScore,
-  onBack,
-  onScore,
+  isLastBeat,
   saving,
-  bandLabels,
+  onBack,
+  onFinish,
 }: RubricPanelProps) {
   const answered = Object.keys(selections).length;
-  const total = simulation.rubric.length;
+  const total = beat.rubric.length;
   const allAnswered = answered === total;
 
   return (
     <div className="rubric-layout">
       <div className="rubric-intro card">
-        <span className="eyebrow">Self-assessment</span>
+        <span className="eyebrow">Self-assessment · {beat.title}</span>
         <p className="prose small">
-          Score your own work against each criterion, comparing your answer to
-          the model. Be honest — the point is to build the skill, not the score.
-          Each criterion is tied to a legal-practice skill.
+          Score your own work for this beat against each criterion, comparing to
+          the model. Be honest — the point is the skill, not the number. Each
+          criterion maps to a legal-practice skill.
         </p>
         <div className="live-score">
-          <span className="muted small">Running score</span>
+          <span className="muted small">This beat</span>
           <span className="live-score-value">{liveScore}</span>
           <span className="muted small">
             / 100 · {answered}/{total} scored
@@ -48,7 +48,7 @@ export function RubricPanel({
       </div>
 
       <div className="rubric-criteria">
-        {simulation.rubric.map((c) => {
+        {beat.rubric.map((c) => {
           const selected = selections[c.id];
           const skill = FEEDBACK_CATEGORY_BY_ID[c.feedbackCategory];
           return (
@@ -73,7 +73,7 @@ export function RubricPanel({
                     onClick={() => onSelect(c.id, band)}
                     aria-pressed={selected === band}
                   >
-                    <span className="band-name">{bandLabels[band]}</span>
+                    <span className="band-name">{BAND_LABEL[band]}</span>
                     <span className="band-desc">{c.levels[band]}</span>
                   </button>
                 ))}
@@ -89,14 +89,16 @@ export function RubricPanel({
         </button>
         <button
           className="btn btn-primary"
-          onClick={onScore}
+          onClick={onFinish}
           disabled={!allAnswered || saving}
         >
           {saving
             ? "Saving…"
-            : allAnswered
-              ? "Record attempt & see results →"
-              : `Score all ${total} criteria to continue`}
+            : !allAnswered
+              ? `Score all ${total} criteria to continue`
+              : isLastBeat
+                ? "Finish matter & see results →"
+                : "Next beat →"}
         </button>
       </div>
     </div>
